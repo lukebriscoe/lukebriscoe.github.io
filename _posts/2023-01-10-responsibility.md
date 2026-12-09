@@ -1,12 +1,11 @@
 ---
-layout: page
 title: "🫡 Total responsibility"
-subtitle: <br> Is it ever 'somebody else's problem?'... 
+subtitle: Is it ever 'somebody else's problem?'...
 date: 2023-01-11 22:22:00 +0000
+tags: [Leadership]
 ---
-
 <p align="center"> 
-  <img width="300" height="200" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/undraw_Container_ship_re_alm4.png?raw=true">
+  <img width="300" height="200" src="/assets/img/undraw_Container_ship_re_alm4.png">
 </p>
 
 ## 🙈 Somebody Else's Problem
@@ -38,10 +37,9 @@ I know that things are more complicated in practice than this (and I could go on
 To Frank Lampard's point, whether we like it or not - it's our job to take responsibility if we want to get better. 
 
 <p align="center"> 
-  <img width="450" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/undraw_Powerful_re_frhr.png?raw=true">
+  <img width="450" height="300" src="/assets/img/undraw_Powerful_re_frhr.png">
 </p>
 
-
-<br> Give me a shout if you'd like to talk about any of this or share your experiences too - I'm on a constant journey of learning and would love to hear from you 👨‍🏫 
+Give me a shout if you'd like to talk about any of this or share your experiences too - I'm on a constant journey of learning and would love to hear from you 👨‍🏫 
 
 <center>All images in this post are from https://undraw.co/</center>

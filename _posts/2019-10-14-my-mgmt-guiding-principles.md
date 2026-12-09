@@ -1,8 +1,8 @@
 ---
-layout: page
 title: "🧭 My management guiding principles"
 subtitle: What's important to me as a manager and leader
 date: 2019-10-14 22:30:00 +0100
+tags: [Leadership]
 ---
 Recently I've found myself thinking more and more about the things that are important to me as a leader and a manager. I decided to write these down and it's been a really useful exercise; both in trying to summarise the things that are _actually_ important to me as a manager, and _why_ I think this way. I'd encourage other managers to try and do something similar!
 

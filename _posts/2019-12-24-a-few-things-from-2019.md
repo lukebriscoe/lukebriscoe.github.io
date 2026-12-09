@@ -1,10 +1,9 @@
 ---
-layout: page
 title: "🧐 A few things from 2019"
 subtitle: What I've learnt this year
 date: 2019-12-24 08:00:00 +0100
+tags: [General]
 ---
-
 So, 2019 went quickly! Here’s a little round up of some of the key things I’ve learnt this year.
 
 ## **🏡 Working from home**

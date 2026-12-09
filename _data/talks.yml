@@ -1,0 +1,44 @@
+# Talks and workshops, newest first. The homepage shows the first four; About lists them all.
+# image is optional: without it the card shows the emoji instead.
+- title: Monzo's cloud-native core banking platform
+  event: AWS
+  where: Video
+  year: 2024
+  url: /monzo-architecture/
+  image: /assets/img/Screenshot 2024-04-28 at 19.12.54.png
+  image_position: 0% 50%
+
+- title: Beyond the hype with AI tools
+  event: LDX3
+  where: London
+  year: 2026
+  url: /ldx3-beyond-the-hype/
+  image: /assets/img/IMG_0833 2.jpg
+
+- title: Engineering for resiliency
+  event: LDX3
+  where: London
+  year: 2025
+  url: /LDX3-eng-for-resiliency/
+  image: /assets/img/PHOTO-2025-06-23-20-06-16.jpg
+  image_position: 62% 30%
+
+- title: Cloud cost chaos to collaboration
+  event: FinOps X
+  where: San Diego
+  year: 2025
+  url: /finopsx-2025/
+  emoji: 💷
+
+- title: On-call as your superpower
+  event: TekCurious
+  where: Bristol
+  year: 2023
+  url: /on-call-as-a-superpower/
+  image: /assets/img/IMG_5164.JPG
+
+- title: Learning from incidents
+  event: TekCurious & DevOps&Dine
+  where: Bristol & Cardiff
+  year: 2019
+  url: /learning-from-incidents/

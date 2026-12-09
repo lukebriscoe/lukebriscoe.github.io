@@ -1,15 +1,86 @@
 ---
 layout: default
-home: true
 ---
+<div class="home">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-main">
+      <div class="me rv"><img src="/assets/img/headshot.jpg" alt="{{ site.author.name }}" width="56" height="56"><span><b>{{ site.author.name }}</b>{{ site.author.role }}</span></div>
+      <h1 class="rv">{{ page.headline }}</h1>
+      <p class="rv">{{ page.intro }}</p>
+      <div class="btn-row rv"><a class="btn" href="#writing">Blog ↓</a><a class="btn ghost" href="#hello">Get in touch</a></div>
+    </div>
+  </div>
+</div>
 
-<h3 class="posts-item-note" aria-label="Recent Posts">Recent Posts</h3>
-{%- for post in site.posts limit: site.number_of_posts -%}
-<article class="post-item">
-  <span class="post-item-date">{{ post.date | date: "%b %d, %Y" }}</span>
-  <h4 class="post-item-title">
-    <a href="{{ post.url }}">{{ post.title | escape }}</a>
-  </h4>
-</article>
-{% include google-analytics.html %}
-{%- endfor -%}
+<section id="writing">
+  <div class="wrap">
+    <div class="kicker">Writing</div>
+    <div class="sh"><h2>Latest from the blog</h2><a href="/blog/">All {{ site.posts.size }} posts →</a></div>
+    <div class="cards">
+      {%- for p in site.posts limit: 3 -%}
+        {%- include post-card.html post=p lead=forloop.first -%}
+      {%- endfor %}
+    </div>
+    <div class="recent">
+      <h3>More recent posts</h3>
+      <ol>
+        {%- for p in site.posts offset: 3 limit: 8 -%}
+        {%- include title-parts.html title=p.title %}
+        <li><a href="{{ p.url }}"><span>{{ t_text }}</span><span class="d">{{ p.date | date: "%-d %b %Y" }}</span></a></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="building">
+  <div class="wrap">
+    <div class="kicker">Side projects</div>
+    <div class="sh"><h2>Things I've built</h2><a href="{{ site.author.github }}">More on GitHub ↗</a></div>
+    <div class="projects">
+      {%- for pr in site.data.projects %}
+      <a class="proj rv" href="{{ pr.url }}">
+        <div class="shot {{ pr.art }}">
+          {%- case pr.art -%}
+          {%- when "phone" -%}<img src="{{ pr.image }}" alt="{{ pr.image_alt }}" loading="lazy">
+          {%- when "image" -%}<img src="{{ pr.image }}" alt="{{ pr.image_alt }}" loading="lazy">
+          {%- when "pitch" -%}{% include art-pitch.svg %}
+          {%- when "snake" -%}{% include art-snake.html %}
+          {%- endcase -%}
+        </div>
+        <div class="body"><h3>{{ pr.name }}{% if pr.status %} <span class="status">{{ pr.status }}</span>{% endif %}</h3><p>{{ pr.description }}</p><span class="go">{{ pr.link_text }}</span></div>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="talks">
+  <div class="wrap">
+    <div class="kicker">On stage</div>
+    <div class="sh"><h2>Talks &amp; workshops</h2><a href="/blog/?tag=Talks">All talks →</a></div>
+    <div class="talks">
+      {%- for t in site.data.talks limit: 4 %}
+      <a class="talk rv" href="{{ t.url }}">
+        {%- if t.image %}<img src="{{ t.image }}" alt="" loading="lazy"{% if t.image_position %} style="object-position:{{ t.image_position }}"{% endif %}>
+        {%- else %}<span class="ph-img" aria-hidden="true">{{ t.emoji }}</span>{% endif %}
+        <small>{{ t.event }} · {{ t.where }} · {{ t.year }}</small><b>{{ t.title }}</b>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Off the clock</div>
+    <div class="sh"><h2>When I'm not on call</h2></div>
+    <div class="offs">
+      {%- for i in site.data.interests %}
+      <div class="off rv"><div class="e" aria-hidden="true">{{ i.emoji }}</div><b>{{ i.title }}</b><p>{{ i.text }}{% if i.link %} <a href="{{ i.link }}">{{ i.link_text | default: "Read more" }}</a>.{% endif %}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+</div>

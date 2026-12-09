@@ -1,8 +1,8 @@
 ---
-layout: page
 title: "🏢 Connection days"
-subtitle: <br> "The power of bringing people together occasionally"
+subtitle: "The power of bringing people together occasionally"
 date: 2026-02-22 12:30:00 +0000
+tags: [Leadership]
 ---
 <p align="center"> 
   <img width="400" height="300" src="https://raw.githubusercontent.com/lukebriscoe/lukebriscoe.github.io/4211903fd42f7bc16eb9584a3d518f64629d7322/assets/img/ChatGPT%20Image%20Feb%2022%2C%202026%2C%2012_52_37%20PM.png">

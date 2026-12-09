@@ -1,0 +1,8 @@
+{%- include title-parts.html title=include.post.title -%}
+{%- include reading-time.html content=include.post.content -%}
+<a class="card rv{% if include.lead %} lead{% endif %}" href="{{ include.post.url }}">
+  {%- if include.lead %}<span class="new">NEW</span>{% endif -%}
+  <span class="emo" aria-hidden="true">{{ t_emoji }}</span>
+  <h3>{{ t_text }}</h3>
+  <span class="meta">{{ include.post.date | date: "%-d %b %Y" }} · {{ rt_mins }} min read</span>
+</a>

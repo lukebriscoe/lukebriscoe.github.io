@@ -1,10 +1,9 @@
 ---
-layout: page
 title:  "👨🏻‍🔧 My first few months at Monzo"
 subtitle: "My thoughts after ~6 months"
 date: 2019-07-04 22:30:00 +0100
+tags: [General]
 ---
-
 ## **First up, a disclaimer**
 
 I enjoy writing, but I don’t make much time to do it, and as a result, I’m really out of practice. I’d love to hear from you if you’ve enjoyed reading this, and what else you’d like me to write about ([you can contact me on Twitter](https://twitter.com/lukebriscoe); I’m keen to keep going 📝).
@@ -30,9 +29,8 @@ Command + control + space is one shortcut you **need** to remember when you’re
 Monzo’s commitment to making sure that everyone can be themselves at work is incredible. We have trained mental first aiders available to support anyone who needs to talk something through, a dedicated #mental-health Slack channel, and a [public blog](https://monzo.com/blog/mental-health/) where we share what we’re doing in terms of mental health with our customers. The posters below are in every toilet cubicle, and you’re given a copy to keep for yourself as a reminder on your first day 🤗. We’re encouraged to regularly talk about our challenges and to offer support to the people around us.
 
 <p align="center"> 
-  <img width="230" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/Monzo-Mental-Health-Poster.png?raw=true">
+  <img width="230" height="300" src="/assets/img/Monzo-Mental-Health-Poster.png">
 </p>
-
 
 ## **🤓 I get to work with some amazing people**
 

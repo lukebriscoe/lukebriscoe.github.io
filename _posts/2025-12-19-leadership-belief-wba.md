@@ -1,8 +1,8 @@
 ---
-layout: page
 title: "🧘 Leadership, belief and…West Bromwich Albion"
-subtitle: <br> A few reflections on leadership, football, and building a team that believes…
+subtitle: A few reflections on leadership, football, and building a team that believes…
 date: 2025-12-22 09:30:00 +0000
+tags: [Leadership]
 ---
 Monday to Friday, I work in software engineering. The weekend though is usually all about football. As a fan, I’m irrational — but as a leader, I can’t afford to be.
 
@@ -19,7 +19,6 @@ A few weeks ago we were playing a home game and I took the photo below after we�
 In my day job I’ve learned that building a team, especially one operating at high velocity with high stakes, is rarely as simple as assembling a team of competent professionals and leaving them to it. I've also learnt that it's wise to deeply understand and then be hard on the problem, rather than immediately on the individual. The same goes for the manager.
 
 More often than not, the issue isn't competence (though yes, sometimes it is). The problems generally lie elsewhere — and my main message in this post is that in football, just like in software engineering, not everything is as it may seem…
-
 
 ## 🫥 The invisible game
 

@@ -1,11 +1,11 @@
 ---
-layout: page
 title: "🦾 LDX3 Director+ workshop: Engineering for Resiliency"
-subtitle: <br> A quick summary of my workshop at LDX3 in June 2025
+subtitle: A quick summary of my workshop at LDX3 in June 2025
 date: 2025-07-16 19:00:00 +0100
+tags: [Talks, Reliability]
 ---
 <p align="center"> 
-  <img width="300" height="220" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/PHOTO-2025-06-23-20-06-16.jpg?raw=true">
+  <img width="300" height="220" src="/assets/img/PHOTO-2025-06-23-20-06-16.jpg">
 </p>
 
 I was lucky enough to be invited to [run a workshop on the Director+ track this year at LDX3 (LeadDev) in London](https://leaddev.com/leaddev-london/agenda/).

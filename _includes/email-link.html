@@ -1,0 +1,6 @@
+{%- comment -%}
+  Email link that never puts the full address in the HTML.
+  text="email" shows the address as user[at]domain; any other text is shown as-is.
+  Optional: class, subject.
+{%- endcomment -%}
+<a{% if include.class %} class="{{ include.class }}"{% endif %} href="/about/" data-mail-user="{{ site.author.email_user }}" data-mail-domain="{{ site.author.email_domain }}"{% if include.subject %} data-mail-subject="{{ include.subject | escape }}"{% endif %}>{% if include.text == "email" %}{{ site.author.email_user }}[at]{{ site.author.email_domain }}{% else %}{{ include.text }}{% endif %}</a>

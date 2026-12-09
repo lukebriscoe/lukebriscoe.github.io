@@ -1,9 +1,8 @@
 ---
-layout: page
 title: 👨‍🏫 Learning from Incidents
 date: 2019-11-26T08:00:00+01:00
+tags: [Talks, Reliability]
 ---
-
 I've given this talk twice now at meetups in the South West, so thought a blog summarising some of the key messages I hoped to get across might be useful 🤓
 
 I first gave the talk at the DevOps&Dine meetup in Cardiff in September, and more recently, at the TekCurious meetup hosted by OVO Energy in Bristol in November. Thanks to both meetups for inviting me to speak!

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Splits a post title like "📝 Writing with AI" into t_emoji ("📝") and t_text ("Writing with AI").
+  The first word counts as an emoji when it has no letters (upper- and lower-case versions match).
+  Titles without a leading emoji work too: t_emoji is then empty.
+{%- endcomment -%}
+{%- assign t_full = include.title | default: "" | strip -%}
+{%- assign t_first = t_full | split: " " | first | default: "" -%}
+{%- assign t_up = t_first | upcase -%}
+{%- assign t_down = t_first | downcase -%}
+{%- if t_first != "" and t_up == t_down and t_first.size <= 8 and t_full != t_first -%}
+  {%- assign t_emoji = t_first -%}
+  {%- assign t_text = t_full | remove_first: t_first | strip -%}
+{%- else -%}
+  {%- assign t_emoji = "" -%}
+  {%- assign t_text = t_full -%}
+{%- endif -%}

@@ -1,14 +1,12 @@
 ---
-layout: page
 title: "🙋 I intend to..."
-subtitle: <br> Three little words, so much meaning
+subtitle: Three little words, so much meaning
 date: 2024-04-30 21:00:00 +0100
+tags: [Leadership]
 ---
-
 <p align="center"> 
   <img width="280" height="280" src="https://raw.githubusercontent.com/lukebriscoe/lukebriscoe.github.io/main/assets/img/DALL%C2%B7E%202024-04-.webp">
 </p>
-
 
 ## 🙋 'I intend to'
 "_I intend to..._". Three little words that have had a big impact on my career.
@@ -40,7 +38,6 @@ In this example I couldn't share my intent until I'd got clear on the problem I 
 
 -- Encourages me to communicate openly and proactively. In turn, this sets a precedent for others to follow
 
-
 🧑‍✈️ For me as a leader: <br>
 -- Pushing the decision making authority to the people who are best placed to make it, improving the decision making process
 
@@ -57,11 +54,7 @@ So. If you're an IC, next time you're about to ask what the next step is or what
 If you're a leader, empower your team by encouraging them to express their intent when they're faced with a decision. Be deliberate and create the space (and set the expectation) that you want them to state their intentions rather than leaving it for you or someone else to decide. 
 
 You might be surprised by the positive changes it brings about. I certainly was!
-<br>
-<br>
+
 I'd love to hear from you about where this has worked in your experience, and what other approaches you've taken to empower great decision making in your teams! Feel free to share with me on [LinkedIn](https://www.linkedin.com/in/lbriscoe/)!
-<br>
-<br>
-<br>
 
 <center>Images in this post were generated using DALL-E</center>

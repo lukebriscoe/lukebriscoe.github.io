@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<div class="wrap">
+  <div class="ab-hero">
+    <div class="me"><img src="/assets/img/headshot.jpg" alt="{{ site.author.name }}" width="56" height="56"><span><b>{{ site.author.name }}</b>{{ site.author.role }}</span></div>
+    <h1>Hello, I'm <span class="hl">Luke</span>.</h1>
+  </div>
+  <div class="ab-grid">
+    <div class="bio">
+{{ content }}
+      <div class="btn-row">{% include email-link.html class="btn" text="Send me an email" %}<a class="btn ghost" href="{{ site.author.linkedin }}">Connect on LinkedIn ↗</a></div>
+    </div>
+    <aside class="side">
+      <div class="block now"><div class="st"><i></i>NOW</div><b>{{ page.now.title }}</b><span>{{ page.now.detail }}</span></div>
+      <div class="block"><h3>Previously</h3><ul class="cv">
+        {%- for r in page.previously %}
+        <li><span>{{ r.org }}</span><span>{{ r.role }}</span></li>
+        {%- endfor %}
+      </ul></div>
+      <div class="block"><h3>On stage</h3><ul class="talklist">
+        {%- for t in site.data.talks %}
+        <li><a href="{{ t.url }}"><small>{{ t.event }} · {{ t.year }}</small>{{ t.title }}</a></li>
+        {%- endfor %}
+      </ul></div>
+    </aside>
+  </div>
+</div>

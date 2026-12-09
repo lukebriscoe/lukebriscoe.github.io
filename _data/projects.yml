@@ -1,0 +1,24 @@
+# "Things I've built" on the homepage, in order.
+# art: phone (app screenshot), image (any picture), pitch (drawn football pitch) or snake (mini snake grid)
+- name: Deficit
+  status: Live
+  description: A calorie and training tracker I built for myself, because nothing else tracked things the way I wanted.
+  url: /deficit-app/
+  link_text: Read the story →
+  art: phone
+  image: /assets/img/deficit/today.png
+  image_alt: Deficit app, Today screen
+
+- name: Clean Sheet
+  status: Live
+  description: A session planner for grassroots football coaches. Drills, plans and clubs in one place.
+  url: https://cleansheet.coach/
+  link_text: Visit cleansheet.coach ↗
+  art: pitch
+
+- name: Snake
+  status: Playable
+  description: The classic, rebuilt in the browser with Claude Opus 5.5. Arrow keys, no mercy.
+  url: /snake/
+  link_text: Play →
+  art: snake

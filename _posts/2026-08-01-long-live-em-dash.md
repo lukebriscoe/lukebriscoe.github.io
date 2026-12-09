@@ -1,8 +1,8 @@
 ---
-layout: page
 title: "✍️ Long live the em-dash"
-subtitle: <br> One small hidden cost of writing in the age of AI
+subtitle: One small hidden cost of writing in the age of AI
 date: 2026-08-01 11:00:00 +0100
+tags: [AI]
 ---
 I've long been an em-dash user. Probably not always in the right places, but it's been a habit for years — option + shift + dash is a part of my muscle memory when typing. 
 

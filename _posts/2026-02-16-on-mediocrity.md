@@ -1,8 +1,8 @@
 ---
-layout: page
 title: "🔊 On mediocrity (Amp it up)"
-subtitle: <br> Some thoughts on mediocrity prompted by recently re-reading "Amp it up"
+subtitle: Some thoughts on mediocrity prompted by recently re-reading "Amp it up"
 date: 2026-02-15 12:30:00 +0000
+tags: [Leadership]
 ---
 <p align="center"> 
   <img width="400" height="300" src="https://raw.githubusercontent.com/lukebriscoe/lukebriscoe.github.io/e3950509bfd11656541530cb9c09901b2816710c/assets/img/ChatGPT%20Image%20Feb%2016%2C%202026%2C%2012_36_51%20PM.png">

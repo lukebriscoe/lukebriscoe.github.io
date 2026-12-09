@@ -1,61 +1,55 @@
 # Site settings
-title: Luke Briscoe # site title
-description: >- # site description
-lang: en-UK # default lang
-timezone: London # set your timezone
-image: assets/img/ogp.png # This image used for Open Graph more info https://ogp.me/
-mode: light # default theme "dark" | "light"
+title: Luke Briscoe
+description: >-
+  Engineering Director at Monzo, leading Platform, Data and Security engineering.
+  Writing about technology, leadership, and building with AI.
+lang: en-GB
+timezone: Europe/London
+image: /assets/img/headshot.jpg # default social sharing image
 
-# Profile settings
+# About me (used in the nav, post bylines, author box and footer)
 author:
-  name: Luke Briscoe # author name
-  bio: >- # your bio for the world
-    Hello 👋 This is my personal blog where I talk about technology and engineering leadership. Currently Engineering Director leading Platform, Data and Security engineering at <a href="https://monzo.com/">Monzo Bank</a> 🏦.
-  avatar: /assets/img/avatar.jpg # change with your own avatar 
+  name: Luke Briscoe
+  role: Engineering Director, Monzo
+  # Email is split in two so the full address never appears in the page source or the feed.
+  # Pages show it as "luke[at]lukebriscoe.com"; the link is assembled in the browser when clicked.
+  email_user: luke
+  email_domain: lukebriscoe.com
+  linkedin: https://www.linkedin.com/in/lbriscoe/
+  github: https://github.com/lukebriscoe
+  bio: >-
+    Engineering Director at Monzo, leading Platform, Data and Security engineering.
+    I write about technology, leadership, and building with AI.
 
 # URL settings
-url: "https://lukebriscoe.com" #
-baseurl:
+url: "https://lukebriscoe.com"
+baseurl: ""
 permalink: /:title/
 google_analytics: G-ERMY65MMSW
 
-# Collection setting
-collections:
-  posts:
-    output: true
-
-# Markdown settings
+# Markdown
 markdown: kramdown
 highlighter: rouge
-kramdown:
-  syntax_highlighter: rouge
 
-# Default front matter
+# Every post uses the post layout unless it says otherwise
 defaults:
   - scope:
       path: ""
+      type: posts
     values:
       layout: post
-      comments: false
 
-# Jekyll Compose default front matter
+# jekyll-compose: front matter for `bundle exec jekyll post "Title"`
 jekyll_compose:
-  post_default_front_matter:
-    modified:
-    tags: []
-    description:
-  draft_default_front_matter:
-    modified:
-    tags: []
-    description:
+  default_front_matter:
+    posts:
+      subtitle:
+      tags: []
 
-# Homepage limit posts
-number_of_posts: 100
-
-# Build settings
-# theme: klise
-sass:
-  style: compressed
+# Plugins (all supported by GitHub Pages)
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
 
 include:
   - _redirects
@@ -66,17 +60,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - LICENSE
-  - CHANGELOG.md
   - README.md
   - node_modules
-  - CODE_OF_CONDUCT.md
-  - CONTRIBUTING.md
-  - lighthouse.png
-  - klise-*.gem
+  - vendor
   - klise.gemspec
-
-# Plugins
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
-  - jekyll-postfiles
+  - _mockups
+  - tests

@@ -1,13 +1,13 @@
 ---
-layout: page
 title: "🥊 The priority battle"
-subtitle: <br> The ever lasting fight of setting priorities and sticking to them...
+subtitle: The ever lasting fight of setting priorities and sticking to them...
 date: 2022-08-05 15:00:00 +0100
+tags: [Leadership]
 ---
 I'm finally writing again! I was surprised to see my last post was back in June last year, and after two weeks off from work, I feel like I've got the headspace to write again. Prioritisation has been heavy on my mind over the last ~3-4 months as the scope of my role has changed, so this feels like a decent topic to get stuck into.
 
 <p align="center"> 
-  <img width="200" height="150" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/undraw_Prioritise_re_r5xu.png?raw=true">
+  <img width="200" height="150" src="/assets/img/undraw_Prioritise_re_r5xu.png">
 </p>
 
 ## 🔢 'Set clear priorities...'
@@ -21,13 +21,11 @@ Over the last few months, the scope of my role has increased a lot, and as such,
 Here's what my org looks like at the moment so you get an idea about why this has been so important - I'm realistic enough to know that I can't operate as a manager for three teams, a manager of managers, and set direction for my org without effectively prioritising:
 
 <p align="center"> 
-  <img width="700" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/Lukes%20org%20monzo.png?raw=true">
+  <img width="700" height="300" src="/assets/img/Lukes%20org%20monzo.png">
 </p>
-
 
 ## 😶‍🌫️ Getting clear
 Clearly, one of my top priorities needs to be to hire some managers in to some of those teams. I need to get the right team in place to free me up to operate at my best, so hiring is my top priority (nudge nudge - check out [monzo.com/careers](https://monzo.com/careers/) 😉).
-<br>
 Part of the motivation behind me writing this post is to have something to hold myself accountable to. I'm not saying I'm great at all of these things, but they're helping me get focused and see the light at the end of the tunnel. Hopefully they might help you too 🚇
 
 ## 📏 My rules for prioritising
@@ -51,7 +49,7 @@ I'm still learning about this. I like being helpful, and I don't like saying no 
 Where I can't say no, my general rule is to either a) do it (and reprioritise and communicate those changes as a result), or b) delegate. In the last few months I've realised more than ever how powerful (and _empowering_) delegating can be, and it's helped me create new opportunities for engineers and managers in my team that I wouldn't have been able to find otherwise. I set clear outcomes to be delivered whenever I delegate, and then pop that onto my 'Delegated - check in' section in my priorities doc. I've enjoyed practicing this more recently.
 
 <p align="center"> 
-  <img width="200" height="150" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/undraw_tasks_re_v2v4.png?raw=true">
+  <img width="200" height="150" src="/assets/img/undraw_tasks_re_v2v4.png">
 </p>
 
 ## 😥 Challenges
@@ -71,6 +69,6 @@ I perform at my best if I'm working sensible hours, and I've been able to get to
 ## ⚔️ The priority battle
 I think I've came to the conclusion that prioritising well is always going to be a battle. I'll lose sometimes and make the wrong calls, but as long as I'm sticking to a process that I know works, and I'm building in the time I need personally to be at my best, then I can hit a good rhythm. Staying true to my current priorities means that I'll have more time in the future - I've just got to execute against them.
 
-<br> Give me a shout if you'd like to talk about any of this or anything resonates with you - I'm on a constant journey of learning 👨‍🏫
+Give me a shout if you'd like to talk about any of this or anything resonates with you - I'm on a constant journey of learning 👨‍🏫
 
 <center>All images in this post are from https://undraw.co/</center>

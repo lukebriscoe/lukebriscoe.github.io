@@ -1,13 +1,13 @@
 ---
-layout: page
 title: "📈 Convex payoffs"
-subtitle: <br> Playing for the long-term
+subtitle: Playing for the long-term
 date: 2025-02-11 21:00:00 +0000
+tags: [Leadership]
 ---
 Four years ago today (the timing of this post wasn't intentional!), I’m sat at home doomscrolling on Twitter. The UK is in lockdown; my timeline is dominated with bad news. But then, I stumble across this post:
 
 <p align="center"> 
-  <img width="400" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/Screenshot%202025-02-11%20at%2021.16.13.jpeg?raw=true">
+  <img width="400" height="300" src="/assets/img/Screenshot%202025-02-11%20at%2021.16.13.jpeg">
 </p>
 
 *Convex payoffs: investing in actions that provide compounding, long-term benefits.*

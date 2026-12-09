@@ -1,10 +1,9 @@
 ---
-layout: page
 title: "🦸 On-call as your superpower"
-subtitle: <br> Lessons & advice from scaling on-call
+subtitle: Lessons & advice from scaling on-call
 date: 2023-04-27 22:00:00 +0100
+tags: [Talks, Reliability]
 ---
-
 _In March 2023 I gave a talk about scaling on-call at the Bristol Tekcurious meetup, and this post outlines the talk’s content. I had a great time sharing some of my lessons from over the years and also getting to know so many people afterwards - thanks again to everyone who came along!_
 
 ## 📟 On-call in context
@@ -27,7 +26,7 @@ The high-level workflow looked something like this:
 
 <p align="center"> 
 
-<img width="500" height="230" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/model1.png?raw=true">
+<img width="500" height="230" src="/assets/img/model1.png">
 
 </p>
 
@@ -52,7 +51,6 @@ It also provided a nice on-ramp to the primary on-call schedule, and opened up s
 🟠 Our resolution times could have been even faster. Our response times were super fast, but sometimes an engineer would be paged and they'd have to spend time building context of the system that was broken<br>
 
 Considering all of this, it was time to evolve things further..
-<br>
 
 ## ⬆️ The Scale Up
 
@@ -60,7 +58,7 @@ The next significant evolution of on-call came around about the time we'd hit ou
 
 <p align="center"> 
 
-<img width="650" height="250" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/model2.png?raw=true">
+<img width="650" height="250" src="/assets/img/model2.png">
 
 </p>
 
@@ -81,7 +79,6 @@ We'd staff the specialist rotas with 4-6 engineers from some of these teams, and
 🟠 And as a result, there was still some friction in the process to get the right responders<br>
 
 So here comes the next evolution..!
-<br>
 
 ## 🧓 The Mature Org
 
@@ -91,7 +88,7 @@ We reorganised our on-call schedules to be domain specific. We’d pool together
 
 <p align="center"> 
 
-<img width="600" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/model3.png?raw=true">
+<img width="600" height="300" src="/assets/img/model3.png">
 
 </p>
 
@@ -108,7 +105,6 @@ This model worked very well for us for another 18-24 months:
 🟢 We’d greatly increased our chances that the page would land with someone who knows something about that system. Increasingly we wouldn't need to page another team for support - leading to faster resolution times <br>
 
 🟠 But, it still wasn’t perfect and we felt we could do even better - so we evolved things again...
-<br>
 
 ## 🤙 Today
 
@@ -118,7 +114,7 @@ This process works incredibly well for us right now, and we know it will scale a
 
 <p align="center"> 
 
-<img width="600" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/model4.png?raw=true">
+<img width="600" height="300" src="/assets/img/model4.png">
 
 </p>
 
@@ -129,12 +125,10 @@ We were able to do this mainly because our engineering teams were all well estab
 One of the key benefits with this devolved model of on-call is that teams have been able to optimise their processes to best suit the level of service they need to offer. Engineering Managers in each team are responsible for organising their on-call schedules. It's also down to the teams to set things up appropriately tailored to the systems that they own, and to iterate on and optimise it as necessary.
 
 In previous models on-call was managed centrally by me and a few others, and we were trying to apply a one-size-fits-all approach across all teams. THat worked well for a while, but the model we're iterated towards today means we can optimise to operate our services in the very best way possible. The best outcome for our teams and our customers!
-<br>
 
 ## 🦸 'On-call as your superpower...'
 
-Once I'd covered the history of on-call, I wrapped things up in the talk by sharing three key bits of advice from my personal experience. I shared that when done well, on-call has the potential to become a superpower _and_ an enabler for your business.<br>
-<br>
+Once I'd covered the history of on-call, I wrapped things up in the talk by sharing three key bits of advice from my personal experience. I shared that when done well, on-call has the potential to become a superpower _and_ an enabler for your business.
 
 ### 👪 1. Put humans at the centre of your on-call process
 
@@ -150,8 +144,7 @@ Design your processes around treating humans well. We’re not machines! As some
 
 - Encouraging managers to join on-call and get involved by (at least) supporting on-callers as an escalation point. Get them leading by example!
 
-By doing this I've actually seen waiting lists in some teams for engineers to go on-call, which is unheard of! <br>
-<br>
+By doing this I've actually seen waiting lists in some teams for engineers to go on-call, which is unheard of!
 
 ### 👺 2. Don't accept deviant system behaviour
 
@@ -159,8 +152,7 @@ This is one of [Monzo's engineering principles](https://monzo.com/blog/2018/06/2
 
 If someone is paged, don’t brush it off and think it’s ok. Run an analysis of what happened and stop it from re-occurring. Or if you can’t stop it, define how you can fix it faster next time or respond better.
 
-If you're a leader, give your teams time in-hours to do this, and be especially hard on false alarms. Don’t risk your teams becoming desensitised to alerts that are paging them. <br>
-<br>
+If you're a leader, give your teams time in-hours to do this, and be especially hard on false alarms. Don’t risk your teams becoming desensitised to alerts that are paging them.
 
 ### ♻️ 3. Set up an effective way to iterate on your on-call process
 
@@ -173,9 +165,7 @@ And that was that for the talk. I'm incredibly proud of how we've scaled things 
 
 Here's hoping that some of my lessons and advice can help you improve on-call wherever you work! 🤞 📟 
 
-<br>
-
 <p align="center"> 
-<img width="500" height="300" src="https://github.com/lukebriscoe/lukebriscoe.github.io/blob/main/assets/img/IMG_5164.JPG?raw=true">
+<img width="500" height="300" src="/assets/img/IMG_5164.JPG">
 </p>
 

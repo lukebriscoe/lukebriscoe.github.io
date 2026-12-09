@@ -1,0 +1,11 @@
+<svg viewBox="0 0 300 180" aria-hidden="true">
+  <rect x="6" y="6" width="288" height="168" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+  <line x1="150" y1="6" x2="150" y2="174" stroke="#fff" stroke-width="3" opacity=".9"/>
+  <circle cx="150" cy="90" r="26" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+  <rect x="6" y="50" width="40" height="80" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+  <g fill="#c9a45c"><path d="M80 40l7 14h-14z"/><path d="M80 140l7 14h-14z"/><path d="M200 60l7 14h-14z"/><path d="M220 120l7 14h-14z"/></g>
+  <path d="M90 60 C130 70 170 60 196 70" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+  <path d="M196 70 l-12 -6 M196 70 l-10 9" stroke="#fff" stroke-width="3"/>
+  <g fill="#e7e8e2"><circle cx="90" cy="60" r="7"/><circle cx="110" cy="128" r="7"/></g>
+  <g fill="#2f3527"><circle cx="230" cy="80" r="7"/><circle cx="250" cy="120" r="7"/></g>
+</svg>
