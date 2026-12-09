@@ -1,13 +1,11 @@
-# "When I'm not on call" cards on the homepage. link and link_text are optional.
+# "When I'm not working" cards on the homepage. link and link_text are optional.
 - emoji: ⚽
-  title: West Brom, irrationally
-  text: Rational about systems, not about the Baggies.
-  link: /leadership-belief-wba/
-  link_text: Read why
+  title: Football
+  text: Playing, coaching, watching at every opportunity.
 
 - emoji: 🏋
-  title: Lifting, tracked
-  text: Every set and every calorie, logged in an app I built for the job.
+  title: Health & fitness
+  text: Supported by Deficit, the app I built to suit my needs.
 
 - emoji: 🛠
   title: Building with AI

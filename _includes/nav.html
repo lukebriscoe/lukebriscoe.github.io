@@ -4,6 +4,8 @@
   <nav aria-label="Main">
     {%- assign section = page.section | default: "" -%}
     {%- if page.date %}{% assign section = "writing" %}{% endif -%}
+    {%- if page.layout == "home" %}{% assign section = "home" %}{% endif -%}
+    <a href="/"{% if section == "home" %} aria-current="page"{% endif %}>Home</a>
     <a href="/blog/"{% if section == "writing" %} aria-current="page"{% endif %}>Writing</a>
     <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
     <a href="/snake/"{% if section == "snake" %} aria-current="page"{% endif %}>Snake</a>

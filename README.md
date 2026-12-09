@@ -27,7 +27,7 @@ Personal site and blog, built with Jekyll and hosted on GitHub Pages. Pushing to
 | About text, "Now" and "Previously" | `about.md` |
 | Talks & workshops | `_data/talks.yml` |
 | Things I've built | `_data/projects.yml` |
-| When I'm not on call | `_data/interests.yml` |
+| When I'm not working | `_data/interests.yml` |
 | Name, role, email, links | `_config.yml` (`author:`) |
 | Colours, fonts, layout | `assets/css/site.css` |
 

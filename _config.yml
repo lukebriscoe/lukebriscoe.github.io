@@ -1,7 +1,7 @@
 # Site settings
 title: Luke Briscoe
 description: >-
-  Engineering Director at Monzo, leading Platform, Data and Security engineering.
+  Engineering Director at Monzo, leading Platform, Security and Data engineering.
   Writing about technology, leadership, and building with AI.
 lang: en-GB
 timezone: Europe/London
@@ -18,7 +18,7 @@ author:
   linkedin: https://www.linkedin.com/in/lbriscoe/
   github: https://github.com/lukebriscoe
   bio: >-
-    Engineering Director at Monzo, leading Platform, Data and Security engineering.
+    Engineering Director at Monzo, leading Platform, Security and Data engineering.
     I write about technology, leadership, and building with AI.
 
 # URL settings
@@ -64,5 +64,4 @@ exclude:
   - node_modules
   - vendor
   - klise.gemspec
-  - _mockups
   - tests

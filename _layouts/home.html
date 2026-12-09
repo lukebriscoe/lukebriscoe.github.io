@@ -40,7 +40,7 @@ layout: default
     <div class="sh"><h2>Things I've built</h2><a href="{{ site.author.github }}">More on GitHub ↗</a></div>
     <div class="projects">
       {%- for pr in site.data.projects %}
-      <a class="proj rv" href="{{ pr.url }}">
+      <div class="proj rv">
         <div class="shot {{ pr.art }}">
           {%- case pr.art -%}
           {%- when "phone" -%}<img src="{{ pr.image }}" alt="{{ pr.image_alt }}" loading="lazy">
@@ -49,8 +49,12 @@ layout: default
           {%- when "snake" -%}{% include art-snake.html %}
           {%- endcase -%}
         </div>
-        <div class="body"><h3>{{ pr.name }}{% if pr.status %} <span class="status">{{ pr.status }}</span>{% endif %}</h3><p>{{ pr.description }}</p><span class="go">{{ pr.link_text }}</span></div>
-      </a>
+        <div class="body">
+          <h3><a class="main-link" href="{{ pr.url }}">{{ pr.name }}</a>{% if pr.status %} <span class="status">{{ pr.status }}</span>{% endif %}</h3>
+          <p>{{ pr.description }}</p>
+          <div class="links"><span class="go" aria-hidden="true">{{ pr.link_text }}</span>{% if pr.secondary_url %}<a class="also" href="{{ pr.secondary_url }}">{{ pr.secondary_text }}</a>{% endif %}</div>
+        </div>
+      </div>
       {%- endfor %}
     </div>
   </div>
@@ -75,7 +79,7 @@ layout: default
 <section>
   <div class="wrap">
     <div class="kicker">Off the clock</div>
-    <div class="sh"><h2>When I'm not on call</h2></div>
+    <div class="sh"><h2>When I'm not working</h2></div>
     <div class="offs">
       {%- for i in site.data.interests %}
       <div class="off rv"><div class="e" aria-hidden="true">{{ i.emoji }}</div><b>{{ i.title }}</b><p>{{ i.text }}{% if i.link %} <a href="{{ i.link }}">{{ i.link_text | default: "Read more" }}</a>.{% endif %}</p></div>

@@ -3,10 +3,10 @@ title: About
 permalink: /about/
 layout: about
 section: about
-description: Luke Briscoe is an Engineering Director at Monzo, leading Platform, Data and Security engineering.
+description: Luke Briscoe is an Engineering Director at Monzo, leading Platform, Security and Data engineering.
 now:
   title: Engineering Director, Monzo
-  detail: Platform, Data & Security · since Feb 2019
+  detail: Platform, Security & Data · since Feb 2019
 previously:
   - org: OVO
     role: Engineering
@@ -18,9 +18,9 @@ previously:
     role: Consultant
 ---
 
-I'm an Engineering Director at [Monzo Bank](https://monzo.com/), leading Platform, Data Platform and Security engineering.
+I'm an Engineering Director at [Monzo Bank](https://monzo.com/), leading Platform, Security and Data engineering.
 
-I love building and operating resilient distributed systems. My experience is most recently leading Platform, Data Platform and Security engineering teams; spanning resiliency engineering, security engineering, core infrastructure, developer experience, FinOps, incident management, and helping people and companies scale. 
+I love building and operating resilient distributed systems. My experience is most recently leading Platform, Security and Data engineering teams; spanning resiliency engineering, security engineering, core infrastructure, developer experience, FinOps, incident management, and helping people and companies scale. 
 
 Over the last two years I've been heavily focused on building with AI and augmenting the developer experience to help our company ship even faster, without compromising quality or safety.
 

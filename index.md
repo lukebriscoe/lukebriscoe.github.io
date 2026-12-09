@@ -5,9 +5,9 @@ layout: home
 headline: >-
   <span class="l">I keep engineers</span>
   <span class="l"><span class="hl">shipping</span>, and</span>
-  <span class="l">critical systems</span>
+  <span class="l">critical, global systems</span>
   <span class="l"><span class="hl">resilient</span> and <span class="hl">secure</span>.</span>
 intro: >-
-  Engineering Director at <b>Monzo</b>, leading Platform, Data and Security engineering.
+  Engineering Director at <b>Monzo</b>, leading Platform, Security and Data engineering.
   I write about technology, leadership, and building with AI.
 ---

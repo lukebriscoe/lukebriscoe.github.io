@@ -83,8 +83,8 @@ footer.site.big .row{align-items:flex-end}
 .me{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:15px;color:var(--muted);line-height:1.35}
 .me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none}
 .me b{display:block;color:var(--ink);font-weight:600}
-/* Always four lines: the longest ("resilient and secure.") is ~8.3em wide, so size to fit the column */
-.hero h1{font-size:clamp(36px,5vw,72px);font-size:min(80px,11.4cqi);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
+/* Always four lines: the longest ("critical, global systems") is ~9.4em wide, so size to fit the column */
+.hero h1{font-size:clamp(36px,5vw,72px);font-size:min(80px,10cqi);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
 .hero h1 .l{display:block;white-space:nowrap}
 .hero p{font-size:20px;color:var(--muted);max-width:34em;margin:0 0 28px}
 .hero p b{color:var(--ink);font-weight:600}
@@ -101,13 +101,20 @@ footer.site.big .row{align-items:flex-end}
 .recent li a .d{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:13px;color:var(--muted)}
 .recent li a:hover span:first-child{color:var(--signal)}
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.proj .main-link{text-decoration:none}
+.proj .main-link::after{content:"";position:absolute;inset:0;border-radius:inherit} /* the whole card opens the main link */
+.proj .main-link:focus-visible{outline:none}
+.proj:has(.main-link:focus-visible){outline:2px solid var(--signal);outline-offset:2px}
+.proj .links{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.proj .also{position:relative;z-index:1;font-weight:600;font-size:14px;color:var(--muted);text-decoration:none}
+.proj .also:hover{color:var(--ink);text-decoration:underline}
 .proj .shot{height:220px;display:grid;place-items:center;overflow:hidden;position:relative}
 .proj .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .proj h3{margin:0;font-size:24px;letter-spacing:-.015em;display:flex;align-items:center;gap:10px}
 .proj p{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
 .status{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
-.proj .go{margin-top:auto;padding-top:10px;font-weight:600;font-size:15px}
+.proj .go{font-weight:600;font-size:15px}
 .proj:hover .go{color:var(--signal)}
 .shot.phone{background:linear-gradient(160deg,#1c1d22,#0d0e11)}
 .shot.phone img{height:320px;margin-top:70px;border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.5);transition:transform .3s}

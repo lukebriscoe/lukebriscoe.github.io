@@ -1,10 +1,13 @@
 # "Things I've built" on the homepage, in order.
+# secondary_url / secondary_text add a second, smaller link (optional).
 # art: phone (app screenshot), image (any picture), pitch (drawn football pitch) or snake (mini snake grid)
 - name: Deficit
   status: Live
   description: A calorie and training tracker I built for myself, because nothing else tracked things the way I wanted.
-  url: /deficit-app/
-  link_text: Read the story →
+  url: https://www.mydeficit.app/
+  link_text: Try Deficit ↗
+  secondary_url: /deficit-app/
+  secondary_text: Read the story →
   art: phone
   image: /assets/img/deficit/today.png
   image_alt: Deficit app, Today screen
@@ -18,7 +21,7 @@
 
 - name: Snake
   status: Playable
-  description: The classic, rebuilt in the browser with Claude Opus 5.5. Arrow keys, no mercy.
+  description: The classic, rebuilt in the browser with some added excitement.
   url: /snake/
   link_text: Play →
   art: snake
