@@ -79,13 +79,11 @@ footer.site.big .row{align-items:flex-end}
 
 /* ---------- Home ---------- */
 .hero{padding:64px 0 80px}
-.hero-main{max-width:780px;container-type:inline-size}
+.hero-main{max-width:780px}
 .me{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:15px;color:var(--muted);line-height:1.35}
+.hero .me h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none}
-.me b{display:block;color:var(--ink);font-weight:600}
-/* Always four lines: the longest ("critical, global systems") is ~9.4em wide, so size to fit the column */
-.hero h1{font-size:clamp(36px,5vw,72px);font-size:min(80px,10cqi);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
-.hero h1 .l{display:block;white-space:nowrap}
+.me b,.me h1{display:block;color:var(--ink);font-weight:600;font-size:inherit;line-height:inherit;margin:0;letter-spacing:0}
 .hero p{font-size:20px;color:var(--muted);max-width:34em;margin:0 0 28px}
 .hero p b{color:var(--ink);font-weight:600}
 .home section{padding:64px 0;border-top:1px solid var(--line)}
