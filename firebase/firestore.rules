@@ -26,7 +26,15 @@ service cloud.firestore {
         && optString(d, 'region', 160) && optString(d, 'producer', 160) && optString(d, 'process', 80)
         && optString(d, 'variety', 160) && optString(d, 'altitude', 60) && optString(d, 'tastingNotes', 300)
         && optString(d, 'notes', 500) && optString(d, 'received', 7) && optString(d, 'source', 10)
-        && optString(d, 'photo', 300000);
+        && validPhoto(d);
+    }
+
+    // A small JPEG data URL (about 240px), or nothing. The page puts it straight into an <img>,
+    // so only this exact format is accepted.
+    function validPhoto(d) {
+      return !('photo' in d) || d.photo == null
+        || (d.photo is string && d.photo.size() <= 30000
+            && d.photo.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'));
     }
 
     match /coffees/{id} {

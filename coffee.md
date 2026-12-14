@@ -19,6 +19,7 @@ description: I love coffee and keep track of all of the beans I use each month. 
     </button>
     <button class="btn ghost" type="button" data-add-manual>Add without a photo</button>
     <button class="btn ghost" type="button" data-import hidden>Import history</button>
+    <button class="btn ghost" type="button" data-shrink hidden>Shrink photos</button>
     <input type="file" accept="image/*" capture="environment" data-file hidden>
   </div>
 

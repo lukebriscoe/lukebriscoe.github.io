@@ -6,6 +6,8 @@
 
 const SDK = "https://www.gstatic.com/firebasejs/13.5.0";
 const MODEL = "gemini-3.5-flash-lite";
+const THUMB_SIDE = 240;        // stored photo: shown at 84px (168px on retina), so 240px is plenty
+const MAX_PHOTO = 28000;       // characters; the Firestore rules allow 30,000
 const DEFAULT_ROASTER = "Rave Coffee"; // where the monthly bags come from; a label naming another roaster wins
 const RECAPTCHA_SITE_KEY = "6LfzNEcuAAAAADbULnyle1zUNO6r2_M41ZdRR_Vv"; // Fraud Defense (reCAPTCHA) site key: public by design
 
@@ -44,7 +46,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const els = {
   list: $("[data-list]", root), stats: $("[data-stats]", root), count: $("[data-count]", root),
   q: $("[data-q]", root), filters: $("[data-filters]", root), owner: $("[data-owner]", root),
-  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root),
+  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root), shrinkBtn: $("[data-shrink]", root),
   file: $("[data-file]", root), auth: $("[data-auth]", root), signin: $("[data-signin]", root), who: $("[data-who]", root),
   dialog: $("[data-dialog]"), form: $("[data-form]"), dtitle: $("[data-dtitle]"), reading: $("[data-reading]"),
   readingText: $("[data-reading-text]"), preview: $("[data-preview]"), formCups: $("[data-form-cups]"),
@@ -64,6 +66,8 @@ const monthName = (ym) => {
 };
 const thisMonth = () => new Date().toISOString().slice(0, 7);
 const title = (c) => c.name || (c.country ? `${c.country}` : "Unnamed coffee");
+// Photos are JPEG data URLs; anything else is never put into the page.
+const safePhoto = (p) => (typeof p === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p) ? p : null);
 const bucket = (r) => (!r ? "unrated" : r >= 4 ? "loved" : r === 3 ? "fine" : "no");
 
 function cups(rating, { interactive = false, id = "" } = {}) {
@@ -87,10 +91,11 @@ function matches(c, q) {
 }
 
 function row(c) {
+  const photo = safePhoto(c.photo);
   const meta = [c.roaster, c.process, c.region, c.variety].filter(Boolean).map(esc).join(" · ");
   const extra = [c.producer && `Producer: ${esc(c.producer)}`, c.altitude && esc(c.altitude)].filter(Boolean).join(" · ");
-  return `<li class="cf-row${c.photo ? " has-photo" : ""}">
-    ${c.photo ? `<img class="cf-thumb" src="${c.photo}" alt="Label of ${esc(title(c))}" loading="lazy">` : ""}
+  return `<li class="cf-row${photo ? " has-photo" : ""}">
+    ${photo ? `<img class="cf-thumb" src="${esc(photo)}" alt="Label of ${esc(title(c))}" loading="lazy">` : ""}
     <div class="cf-main">
       ${c.country && c.name ? `<div class="cf-origin">${esc(c.country)}</div>` : ""}
       <h3>${esc(title(c))}</h3>
@@ -175,7 +180,7 @@ function setFilter(f, rerender = true) {
 // ---------- Data ----------
 onSnapshot(query(collection(db, "coffees"), orderBy("seq", "desc")), (snap) => {
   coffees = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  els.importBtn.hidden = !(isOwner && coffees.length === 0);
+  updateOwnerButtons();
   renderStats();
   render();
 }, (err) => {
@@ -194,7 +199,7 @@ onAuthStateChanged(auth, async (user) => {
   els.signin.textContent = user ? "Sign out" : "Sign in";
   els.who.textContent = user ? ` · ${user.displayName || user.email}${isOwner ? "" : ` (read only, uid ${user.uid})`}` : "";
   els.owner.hidden = !isOwner;
-  els.importBtn.hidden = !(isOwner && coffees.length === 0);
+  updateOwnerButtons();
   render();
 });
 
@@ -219,6 +224,28 @@ els.list.addEventListener("click", async (e) => {
   }
   const edit = e.target.closest("[data-edit]");
   if (edit) openDialog(coffees.find((x) => x.id === edit.dataset.edit));
+});
+
+function updateOwnerButtons() {
+  els.importBtn.hidden = !(isOwner && coffees.length === 0);
+  els.shrinkBtn.hidden = !(isOwner && oversized().length);
+}
+
+// ---------- One-off: shrink photos stored before thumbnails were 240px ----------
+const oversized = () => coffees.filter((c) => c.photo && c.photo.length > MAX_PHOTO);
+els.shrinkBtn.addEventListener("click", async () => {
+  const todo = oversized();
+  els.shrinkBtn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    for (const c of todo) batch.update(doc(db, "coffees", c.id), { photo: await thumbnail(c.photo), updatedAt: serverTimestamp() });
+    await batch.commit();
+  } catch (e) {
+    console.error(e);
+    alert(`Couldn't shrink the photos: ${e.message}`);
+  } finally {
+    els.shrinkBtn.disabled = false;
+  }
 });
 
 // ---------- Import from the old Apple Note (once) ----------
@@ -259,8 +286,9 @@ function openDialog(c = null, { photo = null } = {}) {
   els.del.hidden = !c;
   els.err.hidden = true;
   els.reading.hidden = true;
-  els.preview.hidden = !editing.photo;
-  if (editing.photo) els.preview.src = editing.photo;
+  const preview = safePhoto(editing.photo);
+  els.preview.hidden = !preview;
+  if (preview) els.preview.src = preview;
   els.dialog.showModal();
 }
 
@@ -271,7 +299,7 @@ els.file.addEventListener("change", async () => {
   const file = els.file.files[0];
   els.file.value = "";
   if (!file) return;
-  const [forAI, thumb] = await Promise.all([shrink(file, 1600, 0.85), shrink(file, 640, 0.72)]);
+  const [forAI, thumb] = await Promise.all([shrink(file, 1600, 0.85), thumbnail(file)]);
   openDialog(null, { photo: thumb });
   els.reading.hidden = false;
   els.readingText.textContent = "Reading the label…";
@@ -334,9 +362,18 @@ els.del.addEventListener("click", async () => {
   els.dialog.close();
 });
 
-// Resize a photo in the browser; returns a JPEG data URL.
-async function shrink(file, maxSide, quality) {
-  const url = URL.createObjectURL(file);
+// The small photo that is stored: 240px, lowering the quality if needed to stay under the size limit.
+async function thumbnail(src) {
+  for (const q of [0.75, 0.6, 0.45, 0.3]) {
+    const out = await shrink(src, THUMB_SIDE, q);
+    if (out.length <= MAX_PHOTO) return out;
+  }
+  throw new Error("Photo is too large even when shrunk");
+}
+
+// Resize a photo (a File or a data URL) in the browser; returns a JPEG data URL.
+async function shrink(src, maxSide, quality) {
+  const url = typeof src === "string" ? src : URL.createObjectURL(src);
   try {
     const img = new Image();
     img.src = url;
@@ -348,7 +385,7 @@ async function shrink(file, maxSide, quality) {
     canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL("image/jpeg", quality);
   } finally {
-    URL.revokeObjectURL(url);
+    if (url !== src) URL.revokeObjectURL(url);
   }
 }
 
