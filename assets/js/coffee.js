@@ -6,6 +6,7 @@
 
 const SDK = "https://www.gstatic.com/firebasejs/13.5.0";
 const MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_ROASTER = "Rave Coffee"; // where the monthly bags come from; a label naming another roaster wins
 const RECAPTCHA_SITE_KEY = "6LfzNEcuAAAAADbULnyle1zUNO6r2_M41ZdRR_Vv"; // Fraud Defense (reCAPTCHA) site key: public by design
 
 // The Firebase web config is public by design: Firestore rules decide who can write.
@@ -43,7 +44,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const els = {
   list: $("[data-list]", root), stats: $("[data-stats]", root), count: $("[data-count]", root),
   q: $("[data-q]", root), filters: $("[data-filters]", root), owner: $("[data-owner]", root),
-  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root),
+  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root), mergeBtn: $("[data-merge]", root),
   file: $("[data-file]", root), auth: $("[data-auth]", root), signin: $("[data-signin]", root), who: $("[data-who]", root),
   dialog: $("[data-dialog]"), form: $("[data-form]"), dtitle: $("[data-dtitle]"), reading: $("[data-reading]"),
   readingText: $("[data-reading-text]"), preview: $("[data-preview]"), formCups: $("[data-form-cups]"),
@@ -175,6 +176,7 @@ function setFilter(f, rerender = true) {
 onSnapshot(query(collection(db, "coffees"), orderBy("seq", "desc")), (snap) => {
   coffees = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
   els.importBtn.hidden = !(isOwner && coffees.length === 0);
+  refreshMerge();
   renderStats();
   render();
 }, (err) => {
@@ -194,6 +196,7 @@ onAuthStateChanged(auth, async (user) => {
   els.who.textContent = user ? ` · ${user.displayName || user.email}${isOwner ? "" : ` (read only, uid ${user.uid})`}` : "";
   els.owner.hidden = !isOwner;
   els.importBtn.hidden = !(isOwner && coffees.length === 0);
+  refreshMerge();
   render();
 });
 
@@ -231,6 +234,51 @@ els.importBtn.addEventListener("click", async () => {
   els.importBtn.disabled = false;
 });
 
+// ---------- Combine label photos with entries from the old note (one-off) ----------
+// assets/data/coffee-merges.json lists label uploads and the old entry each one belongs to.
+// The button only shows for the owner while some of those uploads still exist.
+let mergePlan = null;
+const LABEL_FIELDS = ["photo", "tastingNotes", "process", "region", "producer", "variety", "altitude"];
+async function refreshMerge() {
+  if (!isOwner) { els.mergeBtn.hidden = true; return; }
+  if (!mergePlan) {
+    try { mergePlan = await (await fetch("/assets/data/coffee-merges.json", { cache: "no-store" })).json(); }
+    catch { mergePlan = { merges: [], updates: [] }; }
+  }
+  const ids = new Set(coffees.map((c) => c.id));
+  const todo = mergePlan.merges.filter((m) => ids.has(m.from) && ids.has(m.into));
+  els.mergeBtn.hidden = !todo.length;
+  els.mergeBtn.textContent = `Combine ${todo.length} label${todo.length === 1 ? "" : "s"} with old entries`;
+}
+els.mergeBtn.addEventListener("click", async () => {
+  const byId = new Map(coffees.map((c) => [c.id, c]));
+  const todo = mergePlan.merges.filter((m) => byId.has(m.from) && byId.has(m.into));
+  if (!todo.length || !confirm(`Combine ${todo.length} label photos with their old entries?\n\n${todo.map((m) => m.label).join("\n")}`)) return;
+  els.mergeBtn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    for (const m of todo) {
+      const from = byId.get(m.from), into = byId.get(m.into);
+      const set = { updatedAt: serverTimestamp() };
+      for (const f of LABEL_FIELDS) {
+        if (!from[f] || into[f]) continue;
+        if (f === "region" && from.region.toLowerCase() === (into.name || "").toLowerCase()) continue;
+        set[f] = from[f];
+      }
+      if (m.moveToTop) { set.received = from.received || thisMonth(); set.seq = Date.now(); }
+      batch.update(doc(db, "coffees", into.id), set);
+      batch.delete(doc(db, "coffees", from.id));
+    }
+    for (const u of mergePlan.updates || []) if (byId.has(u.id)) batch.update(doc(db, "coffees", u.id), { ...u.set, updatedAt: serverTimestamp() });
+    await batch.commit();
+  } catch (e) {
+    console.error(e);
+    alert(`Couldn't combine them: ${e.message}`);
+  } finally {
+    els.mergeBtn.disabled = false;
+  }
+});
+
 // ---------- Add / edit dialog ----------
 let formRating = null;
 function drawFormCups() {
@@ -250,7 +298,7 @@ function openDialog(c = null, { photo = null } = {}) {
   editing = { id: c?.id || null, photo: c?.photo || photo, seq: c?.seq };
   els.form.reset();
   for (const f of FIELDS) els.form.elements[f].value = c?.[f] || "";
-  if (!c) els.form.elements.received.value = thisMonth();
+  if (!c) { els.form.elements.received.value = thisMonth(); els.form.elements.roaster.value = DEFAULT_ROASTER; }
   formRating = c?.rating || null;
   drawFormCups();
   els.dtitle.textContent = c ? "Edit coffee" : "New coffee";
@@ -277,6 +325,7 @@ els.file.addEventListener("change", async () => {
   try {
     const found = await readLabel(forAI);
     for (const f of FIELDS) if (found[f] && !els.form.elements[f].value) els.form.elements[f].value = found[f];
+    if (found.roaster && !/rave/i.test(found.roaster)) els.form.elements.roaster.value = found.roaster;
     els.reading.hidden = true;
   } catch (e) {
     console.error(e);

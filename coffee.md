@@ -19,6 +19,7 @@ description: Two new bags of coffee beans arrive every month. This is what they 
     </button>
     <button class="btn ghost" type="button" data-add-manual>Add without a photo</button>
     <button class="btn ghost" type="button" data-import hidden>Import history</button>
+    <button class="btn ghost" type="button" data-merge hidden></button>
     <input type="file" accept="image/*" capture="environment" data-file hidden>
   </div>
 
