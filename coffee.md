@@ -9,7 +9,7 @@ description: I love coffee and keep track of all of the beans I use each month. 
   <div class="ph">
     <div class="kicker">Side project</div>
     <h1>Coffee<span class="hl">.</span></h1>
-    <p class="lede">I love coffee and keep track of all of the beans I use each month. Here's what I'm drinking and whether I liked them, on a scale of one to 5 cups.</p>
+    <p class="lede">I love coffee and keep track of each coffee I try each month. This is a log of what I've been drinking and my rating of each on a scale of one to five cups.</p>
   </div>
 
   <div class="cf-owner" data-owner hidden>
