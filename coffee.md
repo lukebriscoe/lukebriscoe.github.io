@@ -3,13 +3,13 @@ title: Coffee
 permalink: /coffee/
 layout: default
 section: coffee
-description: Two new bags of coffee beans arrive every month. This is what they were, and whether I liked them.
+description: I love coffee and keep track of all of the beans I use each month. Here's what I'm drinking and whether I liked them.
 ---
 <div class="wrap cf" data-coffee>
   <div class="ph">
     <div class="kicker">Side project</div>
     <h1>Coffee<span class="hl">.</span></h1>
-    <p class="lede">Two new bags of beans arrive every month. This is what they were, and whether I liked them, on a scale of one to five cups.</p>
+    <p class="lede">I love coffee and keep track of all of the beans I use each month. Here's what I'm drinking and whether I liked them, on a scale of one to 5 cups.</p>
   </div>
 
   <div class="cf-owner" data-owner hidden>
