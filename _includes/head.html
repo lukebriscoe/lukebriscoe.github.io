@@ -1,6 +1,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% include csp.html %}
   {%- assign t_page = page.title | default: "" -%}
   {%- include title-parts.html title=t_page -%}
   {%- if page.layout == "home" or t_page == "" -%}
@@ -24,12 +25,7 @@
   {%- endif %}
   <meta name="theme-color" content="#ecede7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141613" media="(prefers-color-scheme: dark)">
-  <script>
-    // Set the theme before first paint: saved choice, else the system setting.
-    (function(){ var d=document.documentElement, t=null; d.className+=' no-js'; try{ t=localStorage.getItem('theme'); }catch(e){}
-      if(t!=='light'&&t!=='dark') t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-      d.setAttribute('data-theme',t); })();
-  </script>
+  <script src="/assets/js/theme.js?v={{ site.time | date: '%s' }}"></script>
   <link rel="icon" href="/assets/favicons/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" media="(prefers-color-scheme: light)">
