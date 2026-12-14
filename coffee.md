@@ -68,6 +68,11 @@ description: I love coffee and keep track of all of the beans I use each month. 
       <label>Process<input name="process" maxlength="80"></label>
       <label>Variety<input name="variety" maxlength="160"></label>
       <label>Altitude<input name="altitude" maxlength="60"></label>
+      <div class="wide cf-roastfield">
+        <label>Roast<input name="roast" maxlength="40" placeholder="e.g. Medium"></label>
+        <div class="beans big" role="group" aria-label="Roast level" data-form-beans></div>
+        <input type="hidden" name="roastLevel">
+      </div>
       <label class="wide">Tasting notes<input name="tastingNotes" maxlength="300" placeholder="e.g. Plum, milk chocolate, black tea"></label>
       <label class="wide">My notes<textarea name="notes" rows="2" maxlength="500"></textarea></label>
       <label class="wide cf-fav"><input type="checkbox" name="favourite"> All-time favourite</label>

@@ -8,9 +8,9 @@
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--paper:#141613;--card:#1b1d19;--ink:#e7e8e2;--muted:#9a9d92;--line:#2a2d27;--signal:#a7b58a;--ok:#a7b58a;--ok-soft:#262c1f}
+  :root:not([data-theme="light"]){--paper:#141613;--card:#1b1d19;--ink:#e7e8e2;--muted:#9a9d92;--line:#2a2d27;--signal:#a7b58a;--ok:#a7b58a;--ok-soft:#262c1f;--bean:#b9825a}
 }
-:root[data-theme="dark"]{--paper:#141613;--card:#1b1d19;--ink:#e7e8e2;--muted:#9a9d92;--line:#2a2d27;--signal:#a7b58a;--ok:#a7b58a;--ok-soft:#262c1f;color-scheme:dark}
+:root[data-theme="dark"]{--paper:#141613;--card:#1b1d19;--ink:#e7e8e2;--muted:#9a9d92;--line:#2a2d27;--signal:#a7b58a;--ok:#a7b58a;--ok-soft:#262c1f;--bean:#b9825a;color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
 
 /* ---------- Base ---------- */
@@ -365,6 +365,18 @@ button.cup:focus-visible{outline:2px solid var(--signal);outline-offset:2px;bord
 .cf-grid input,.cf-grid textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;outline:none;width:100%;min-width:0}
 .cf-grid input:focus,.cf-grid textarea:focus{border-color:var(--ink)}
 .cf-grid textarea{resize:vertical}
+.cf-roastfield{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+/* Roast beans: drawn like the rating cups, lit for the level and faded grey otherwise */
+.beans{display:inline-flex;gap:1px;vertical-align:-3px;white-space:nowrap}
+.bean{display:inline-flex;color:var(--bean,#7b4a2a);filter:grayscale(1);opacity:.22;transition:opacity .15s,filter .15s,transform .15s}
+.bean svg{width:16px;height:16px}
+.bean.on{filter:none;opacity:1}
+:root[data-theme="dark"] .bean:not(.on){opacity:.4}
+button.bean{all:unset;display:inline-flex;cursor:pointer;padding:6px 2px;color:var(--bean,#7b4a2a);filter:grayscale(1);opacity:.22;transition:opacity .15s,filter .15s,transform .15s}
+button.bean.on{filter:none;opacity:1}
+button.bean:hover{transform:translateY(-2px);opacity:.7}
+button.bean:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:4px}
+.beans.big .bean svg{width:26px;height:26px}
 .cf-err{color:#b0413e;font-weight:600;margin:12px 0 0}
 .cf-dfoot{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:20px}
 .cf-dfoot .btn{padding:10px 18px}

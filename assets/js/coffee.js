@@ -40,7 +40,7 @@ if (LOCAL) {
   connectFirestoreEmulator(db, "127.0.0.1", 8288);
 }
 
-const FIELDS = ["roaster", "country", "name", "region", "producer", "process", "variety", "altitude", "tastingNotes", "notes", "received"];
+const FIELDS = ["roaster", "country", "name", "region", "producer", "process", "variety", "altitude", "roast", "tastingNotes", "notes", "received"];
 const root = document.querySelector("[data-coffee]");
 const $ = (s, el = document) => el.querySelector(s);
 const els = {
@@ -50,6 +50,7 @@ const els = {
   file: $("[data-file]", root), auth: $("[data-auth]", root), signin: $("[data-signin]", root), who: $("[data-who]", root),
   dialog: $("[data-dialog]"), form: $("[data-form]"), dtitle: $("[data-dtitle]"), reading: $("[data-reading]"),
   readingText: $("[data-reading-text]"), preview: $("[data-preview]"), formCups: $("[data-form-cups]"),
+  formBeans: $("[data-form-beans]"),
   err: $("[data-err]"), del: $("[data-delete]"), save: $("[data-save]"),
 };
 
@@ -68,6 +69,18 @@ const thisMonth = () => new Date().toISOString().slice(0, 7);
 const title = (c) => c.name || (c.country ? `${c.country}` : "Unnamed coffee");
 // Photos are JPEG data URLs; anything else is never put into the page.
 const safePhoto = (p) => (typeof p === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p) ? p : null);
+// A coffee bean, drawn (there's no bean emoji): filled for the roast level, faded like an unlit cup otherwise.
+const BEAN = `<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(30 12 12)"><ellipse cx="12" cy="12" rx="6.5" ry="9.5" fill="currentColor"/><path d="M12 4c-2.4 2.7-2.4 5.3 0 8s2.4 5.3 0 8" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.6" stroke-linecap="round"/></g></svg>`;
+const bean = (on) => `<span class="bean${on ? " on" : ""}">${BEAN}</span>`;
+
+// The roast as the label shows it: the word, then its 5-bean scale filled to the level.
+function roastHtml(c) {
+  const level = Number.isInteger(c.roastLevel) && c.roastLevel >= 1 && c.roastLevel <= 5 ? c.roastLevel : null;
+  if (!c.roast && !level) return "";
+  const word = c.roast ? `${esc(c.roast)}${/roast/i.test(c.roast) ? "" : " roast"}` : "Roast";
+  const beans = level ? ` <span class="beans" role="img" aria-label="Roast ${level} of 5">${[1, 2, 3, 4, 5].map((i) => bean(i <= level)).join("")}</span>` : "";
+  return `<span class="cf-roast">${word}${beans}</span>`;
+}
 const bucket = (r) => (!r ? "unrated" : r >= 4 ? "loved" : r === 3 ? "fine" : "no");
 
 function cups(rating, { interactive = false, id = "" } = {}) {
@@ -86,13 +99,14 @@ function cups(rating, { interactive = false, id = "" } = {}) {
 function matches(c, q) {
   if (filter !== "all" && bucket(c.rating) !== filter) return false;
   if (!q) return true;
-  return [c.name, c.country, c.roaster, c.process, c.region, c.producer, c.variety, c.tastingNotes, c.notes]
+  return [c.name, c.country, c.roaster, c.process, c.roast, c.region, c.producer, c.variety, c.tastingNotes, c.notes]
     .some((v) => v && v.toLowerCase().includes(q));
 }
 
 function row(c) {
   const photo = safePhoto(c.photo);
-  const meta = [c.roaster, c.process, c.region, c.variety].filter(Boolean).map(esc).join(" · ");
+  const meta = [...[c.roaster, c.process].filter(Boolean).map(esc), roastHtml(c), ...[c.region, c.variety].filter(Boolean).map(esc)]
+    .filter(Boolean).join(" · ");
   const extra = [c.producer && `Producer: ${esc(c.producer)}`, c.altitude && esc(c.altitude)].filter(Boolean).join(" · ");
   return `<li class="cf-row${photo ? " has-photo" : ""}">
     ${photo ? `<img class="cf-thumb" src="${esc(photo)}" alt="Label of ${esc(title(c))}" loading="lazy">` : ""}
@@ -231,6 +245,19 @@ function drawFormCups() {
     `<button type="button" class="cup${formRating && i <= formRating ? " on" : ""}" data-n="${i}" aria-label="${i} cup${i > 1 ? "s" : ""}" aria-pressed="${formRating === i}">☕</button>`).join("")
     + `<span class="cf-rlabel">${formRating ? `${formRating} of 5` : "Not tried yet"}</span>`;
 }
+// The roast level in the dialog: 5 beans to tap, like the rating cups. Tapping the lit level again clears it.
+function drawFormBeans() {
+  const level = Number(els.form.elements.roastLevel.value) || null;
+  els.formBeans.innerHTML = [1, 2, 3, 4, 5].map((i) =>
+    `<button type="button" class="bean${level && i <= level ? " on" : ""}" data-n="${i}" aria-label="Roast ${i} of 5" aria-pressed="${level === i}">${BEAN}</button>`).join("");
+}
+els.formBeans.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-n]");
+  if (!b) return;
+  const input = els.form.elements.roastLevel;
+  input.value = input.value === b.dataset.n ? "" : b.dataset.n;
+  drawFormBeans();
+});
 els.formCups.addEventListener("click", (e) => {
   const b = e.target.closest("[data-n]");
   if (!b) return;
@@ -244,9 +271,11 @@ function openDialog(c = null, { photo = null } = {}) {
   els.form.reset();
   for (const f of FIELDS) els.form.elements[f].value = c?.[f] || "";
   if (!c) { els.form.elements.received.value = thisMonth(); els.form.elements.roaster.value = DEFAULT_ROASTER; }
+  els.form.elements.roastLevel.value = c?.roastLevel || "";
   els.form.elements.favourite.checked = !!c?.favourite;
   formRating = c?.rating || null;
   drawFormCups();
+  drawFormBeans();
   els.dtitle.textContent = c ? "Edit coffee" : "New coffee";
   els.del.hidden = !c;
   els.err.hidden = true;
@@ -272,6 +301,7 @@ els.file.addEventListener("change", async () => {
   try {
     const found = await readLabel(forAI);
     for (const f of FIELDS) if (found[f] && !els.form.elements[f].value) els.form.elements[f].value = found[f];
+    if (found.roastLevel >= 1 && found.roastLevel <= 5 && !els.form.elements.roastLevel.value) { els.form.elements.roastLevel.value = String(found.roastLevel); drawFormBeans(); }
     if (found.roaster && !/rave/i.test(found.roaster)) els.form.elements.roaster.value = found.roaster;
     els.reading.hidden = true;
   } catch (e) {
@@ -296,6 +326,7 @@ els.form.addEventListener("submit", async (e) => {
     els.err.hidden = false;
     return;
   }
+  data.roastLevel = Number(els.form.elements.roastLevel.value) || null;
   data.rating = formRating;
   data.favourite = els.form.elements.favourite.checked;
   data.photo = editing.photo || null;
@@ -361,6 +392,8 @@ Fill in every field the label states, copying its wording but in title case (not
 - country: the country of origin only, e.g. "Ethiopia". Empty for a blend of several countries.
 - name: the coffee's own name, usually the farm, washing station, co-op or lot, without the country.
 - region, producer, process (e.g. "Washed", "Natural", "Honey", "Anaerobic Natural"), variety, altitude (e.g. "1,900 masl").
+- roast: the roast word the label prints, e.g. "Light", "Medium", "Dark" (Rave labels show it under "Roasted:").
+- roastLevel: the label's roast scale, usually 5 bean icons: how many are filled in (1 to 5). Leave it out if there's no scale.
 - tastingNotes: the flavour notes as one comma-separated string, e.g. "Plum, milk chocolate, black tea".
 Use an empty string only for a field the label doesn't mention.`;
 
@@ -368,14 +401,14 @@ async function readLabel(dataUrl) {
   if (LOCAL) {
     // There's no emulator for Gemini: pretend, so the flow can be tried locally.
     await new Promise((r) => setTimeout(r, 1200));
-    return { roaster: "Rave Coffee", country: "Ethiopia", name: "Test Label (local mock)", region: "Guji", process: "Natural", variety: "Heirloom", altitude: "2,100 masl", tastingNotes: "Blueberry, jasmine, dark chocolate" };
+    return { roaster: "Rave Coffee", country: "Ethiopia", name: "Test Label (local mock)", region: "Guji", process: "Natural", variety: "Heirloom", altitude: "2,100 masl", roast: "Medium", roastLevel: 3, tastingNotes: "Blueberry, jasmine, dark chocolate" };
   }
   await startAppCheck();
   const { getAI, getGenerativeModel, GoogleAIBackend, Schema } = await import(`${SDK}/firebase-ai.js`);
-  const keys = ["roaster", "country", "name", "region", "producer", "process", "variety", "altitude", "tastingNotes"];
+  const keys = ["roaster", "country", "name", "region", "producer", "process", "variety", "altitude", "roast", "tastingNotes"];
   const schema = Schema.object({
-    properties: Object.fromEntries(keys.map((k) => [k, Schema.string()])),
-    optionalProperties: keys,
+    properties: { ...Object.fromEntries(keys.map((k) => [k, Schema.string()])), roastLevel: Schema.integer() },
+    optionalProperties: [...keys, "roastLevel"],
   });
   const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
     model: MODEL,
