@@ -1,6 +1,6 @@
 # "Things I've built" on the homepage, in order.
 # secondary_url / secondary_text add a second, smaller link (optional).
-# art: phone (app screenshot), image (any picture), pitch (drawn football pitch) or snake (mini snake grid)
+# art: phone (app screenshot), image (any picture), pitch (drawn football pitch), snake (mini snake grid) or coffee (mini coffee list)
 - name: Deficit
   status: Live
   description: A calorie and training tracker I built for myself, because nothing else tracked things the way I wanted.
@@ -25,3 +25,10 @@
   url: /snake/
   link_text: Play →
   art: snake
+
+- name: Coffee
+  status: Live
+  description: Every bag of beans I get through, logged by snapping the label and rated out of five cups.
+  url: /coffee/
+  link_text: See what I'm drinking →
+  art: coffee

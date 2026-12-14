@@ -98,7 +98,8 @@ footer.site.big .row{align-items:flex-end}
 .recent li a span:first-child{flex:1}
 .recent li a .d{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:13px;color:var(--muted)}
 .recent li a:hover span:first-child{color:var(--signal)}
-.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1100px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .proj .main-link{text-decoration:none}
 .proj .main-link::after{content:"";position:absolute;inset:0;border-radius:inherit} /* the whole card opens the main link */
@@ -123,6 +124,13 @@ footer.site.big .row{align-items:flex-end}
 .snakegrid{display:grid;grid-template-columns:repeat(16,12px);grid-auto-rows:12px;gap:2px}
 .snakegrid i{background:#262a23;border-radius:2px}
 .snakegrid i.s{background:#a7b58a}.snakegrid i.h{background:#e7e8e2}.snakegrid i.f{background:#c9a45c;border-radius:50%}
+.shot.coffee{background:linear-gradient(160deg,#2b241e,#18130f)}
+.coffeelist{width:82%;display:grid;gap:8px;transition:transform .3s}
+.proj:hover .coffeelist{transform:translateY(-6px)}
+.coffeelist .r{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#352c25;border-radius:12px;padding:9px 12px;color:#efe9e2;font-weight:600;font-size:15px;line-height:1.2}
+.coffeelist small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a7b58a;margin-bottom:2px}
+.coffeelist b{font-weight:400;font-size:13px;letter-spacing:-1px;white-space:nowrap}
+.coffeelist i{font-style:normal;filter:grayscale(1);opacity:.3}
 .shot.image img{width:100%;height:100%;object-fit:cover}
 .talks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .talk{text-decoration:none}
