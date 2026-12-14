@@ -3,7 +3,7 @@ title: Coffee
 permalink: /coffee/
 layout: default
 section: coffee
-description: I love coffee and keep track of all of the beans I use each month. Here's what I'm drinking and whether I liked them.
+description: I love coffee and keep track of each coffee I try each month. This is a log of what I've been drinking and my rating of each on a scale of one to five cups.
 ---
 <div class="wrap cf" data-coffee>
   <div class="ph">
