@@ -1,11 +1,11 @@
 # "When I'm not working" cards on the homepage. link and link_text are optional.
 - emoji: ⚽
-  title: Sport
-  text: Football, golf, darts, hybrid training. UEFA C qualified football coach.
+  title: Football
+  text: Constantly playing, watching or coaching football. UEFA C qualified coach.
 
 - emoji: 🏋
   title: Health & fitness
-  text: Supported by Deficit, the app I built to suit my needs.
+  text: Hybrid training supported by Deficit, the app I built to meet my needs.
 
 - emoji: 🛠
   title: Building with AI
