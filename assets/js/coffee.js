@@ -46,7 +46,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const els = {
   list: $("[data-list]", root), stats: $("[data-stats]", root), count: $("[data-count]", root),
   q: $("[data-q]", root), filters: $("[data-filters]", root), owner: $("[data-owner]", root),
-  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root), shrinkBtn: $("[data-shrink]", root),
+  add: $("[data-add]", root), addManual: $("[data-add-manual]", root),
   file: $("[data-file]", root), auth: $("[data-auth]", root), signin: $("[data-signin]", root), who: $("[data-who]", root),
   dialog: $("[data-dialog]"), form: $("[data-form]"), dtitle: $("[data-dtitle]"), reading: $("[data-reading]"),
   readingText: $("[data-reading-text]"), preview: $("[data-preview]"), formCups: $("[data-form-cups]"),
@@ -180,7 +180,6 @@ function setFilter(f, rerender = true) {
 // ---------- Data ----------
 onSnapshot(query(collection(db, "coffees"), orderBy("seq", "desc")), (snap) => {
   coffees = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  updateOwnerButtons();
   renderStats();
   render();
 }, (err) => {
@@ -199,7 +198,6 @@ onAuthStateChanged(auth, async (user) => {
   els.signin.textContent = user ? "Sign out" : "Sign in";
   els.who.textContent = user ? ` · ${user.displayName || user.email}${isOwner ? "" : ` (read only, uid ${user.uid})`}` : "";
   els.owner.hidden = !isOwner;
-  updateOwnerButtons();
   render();
 });
 
@@ -224,39 +222,6 @@ els.list.addEventListener("click", async (e) => {
   }
   const edit = e.target.closest("[data-edit]");
   if (edit) openDialog(coffees.find((x) => x.id === edit.dataset.edit));
-});
-
-function updateOwnerButtons() {
-  els.importBtn.hidden = !(isOwner && coffees.length === 0);
-  els.shrinkBtn.hidden = !(isOwner && oversized().length);
-}
-
-// ---------- One-off: shrink photos stored before thumbnails were 240px ----------
-const oversized = () => coffees.filter((c) => c.photo && c.photo.length > MAX_PHOTO);
-els.shrinkBtn.addEventListener("click", async () => {
-  const todo = oversized();
-  els.shrinkBtn.disabled = true;
-  try {
-    const batch = writeBatch(db);
-    for (const c of todo) batch.update(doc(db, "coffees", c.id), { photo: await thumbnail(c.photo), updatedAt: serverTimestamp() });
-    await batch.commit();
-  } catch (e) {
-    console.error(e);
-    alert(`Couldn't shrink the photos: ${e.message}`);
-  } finally {
-    els.shrinkBtn.disabled = false;
-  }
-});
-
-// ---------- Import from the old Apple Note (once) ----------
-els.importBtn.addEventListener("click", async () => {
-  if (coffees.length) return;
-  els.importBtn.disabled = true;
-  const rows = await (await fetch("/assets/data/coffee-history.json")).json();
-  const batch = writeBatch(db);
-  for (const r of rows) batch.set(doc(collection(db, "coffees")), { ...r, createdAt: serverTimestamp() });
-  await batch.commit();
-  els.importBtn.disabled = false;
 });
 
 // ---------- Add / edit dialog ----------
@@ -363,17 +328,17 @@ els.del.addEventListener("click", async () => {
 });
 
 // The small photo that is stored: 240px, lowering the quality if needed to stay under the size limit.
-async function thumbnail(src) {
+async function thumbnail(file) {
   for (const q of [0.75, 0.6, 0.45, 0.3]) {
-    const out = await shrink(src, THUMB_SIDE, q);
+    const out = await shrink(file, THUMB_SIDE, q);
     if (out.length <= MAX_PHOTO) return out;
   }
   throw new Error("Photo is too large even when shrunk");
 }
 
-// Resize a photo (a File or a data URL) in the browser; returns a JPEG data URL.
-async function shrink(src, maxSide, quality) {
-  const url = typeof src === "string" ? src : URL.createObjectURL(src);
+// Resize a photo in the browser; returns a JPEG data URL.
+async function shrink(file, maxSide, quality) {
+  const url = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.src = url;
@@ -385,7 +350,7 @@ async function shrink(src, maxSide, quality) {
     canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL("image/jpeg", quality);
   } finally {
-    if (url !== src) URL.revokeObjectURL(url);
+    URL.revokeObjectURL(url);
   }
 }
 
