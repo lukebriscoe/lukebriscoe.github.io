@@ -28,7 +28,7 @@
 
 - name: Coffee
   status: Live
-  description: Every coffee I get through, logged by snapping the label and rated out of five cups.
+  description: Every new batch of coffee I buy and brew, rated out of five.
   url: /coffee/
   link_text: See what I'm drinking →
   art: coffee
