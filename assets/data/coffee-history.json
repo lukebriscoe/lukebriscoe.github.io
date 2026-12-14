@@ -1,0 +1,673 @@
+[
+ {
+  "seq": 1,
+  "source": "notes",
+  "roaster": "Horsham Coffee Roaster",
+  "country": "Costa Rica",
+  "name": "San Juanillo",
+  "process": "Honey",
+  "rating": 4
+ },
+ {
+  "seq": 2,
+  "source": "notes",
+  "roaster": "Horsham Coffee Roaster",
+  "country": "Kenya",
+  "name": "Kianderi AA",
+  "rating": 3
+ },
+ {
+  "seq": 3,
+  "source": "notes",
+  "roaster": "Hasbean",
+  "country": "Guatemala",
+  "name": "San Patricio El Limon",
+  "rating": 3
+ },
+ {
+  "seq": 4,
+  "source": "notes",
+  "roaster": "Hasbean",
+  "country": "Costa Rica",
+  "name": "Finca Licho",
+  "rating": 2
+ },
+ {
+  "seq": 5,
+  "source": "notes",
+  "roaster": "Hasbean",
+  "country": "Kenya",
+  "name": "Kiriga Estate",
+  "rating": 2
+ },
+ {
+  "seq": 6,
+  "source": "notes",
+  "roaster": "Clifton Coffee Roasters",
+  "country": "Brazil",
+  "name": "Mundo Nova Double Puc",
+  "rating": 1
+ },
+ {
+  "seq": 7,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "name": "Love Lane Blend",
+  "rating": 4
+ },
+ {
+  "seq": 8,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "name": "Italian Job Blend",
+  "rating": 3
+ },
+ {
+  "seq": 9,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "name": "Signature Blend",
+  "rating": 3
+ },
+ {
+  "seq": 10,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "name": "Mocha Java Blend",
+  "rating": 3
+ },
+ {
+  "seq": 11,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "China",
+  "name": "Banka",
+  "rating": 5
+ },
+ {
+  "seq": 12,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Nano Challa",
+  "rating": 4
+ },
+ {
+  "seq": 13,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Bumbogo",
+  "rating": 4
+ },
+ {
+  "seq": 14,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "El Carmen",
+  "rating": 2
+ },
+ {
+  "seq": 15,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "Buena Vista Concepcion",
+  "rating": 4
+ },
+ {
+  "seq": 16,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Banco Gotiti",
+  "rating": 4
+ },
+ {
+  "seq": 17,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Gasharu Rare",
+  "process": "Anaerobic",
+  "rating": 5
+ },
+ {
+  "seq": 18,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "Bosques de San Francisco",
+  "rating": 4
+ },
+ {
+  "seq": 19,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Burundi",
+  "name": "Karambo",
+  "process": "Anoxic natural",
+  "rating": 4
+ },
+ {
+  "seq": 20,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Mexico",
+  "name": "Leonide Teran Carrera",
+  "rating": 4
+ },
+ {
+  "seq": 21,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "Humberto Moreno",
+  "rating": 2
+ },
+ {
+  "seq": 22,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Indonesia",
+  "name": "Barokah Kerinci",
+  "process": "Anaerobic",
+  "rating": 3
+ },
+ {
+  "seq": 23,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Timor-Leste",
+  "name": "Atsabe",
+  "rating": 2
+ },
+ {
+  "seq": 24,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "La Esperanza",
+  "rating": 3
+ },
+ {
+  "seq": 25,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "El Carmen Camionetta",
+  "process": "Anoxic",
+  "rating": 3
+ },
+ {
+  "seq": 26,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Danche",
+  "rating": 3
+ },
+ {
+  "seq": 27,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Rugali",
+  "process": "Anoxic washed",
+  "rating": 3
+ },
+ {
+  "seq": 28,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "William Cruz",
+  "process": "Natural",
+  "rating": 4
+ },
+ {
+  "seq": 29,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Mexico",
+  "name": "Miguel Arellanes",
+  "rating": 4
+ },
+ {
+  "seq": 30,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "El Salvador",
+  "name": "Fernando Alfaro",
+  "process": "Anaerobic natural",
+  "rating": 3
+ },
+ {
+  "seq": 31,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Bumbogo",
+  "process": "Natural",
+  "rating": 3
+ },
+ {
+  "seq": 32,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Indonesia",
+  "name": "Sesongot Gayo",
+  "process": "Honey anaerobic",
+  "rating": 3
+ },
+ {
+  "seq": 33,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "rating": 3
+ },
+ {
+  "seq": 34,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "Patosi",
+  "rating": 3
+ },
+ {
+  "seq": 35,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Burundi",
+  "name": "Karambo",
+  "rating": 3
+ },
+ {
+  "seq": 36,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Mexico",
+  "name": "San Pedro El Alto",
+  "rating": 3,
+  "notes": "Dark roast"
+ },
+ {
+  "seq": 37,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "El Salvador",
+  "name": "Santa Petrona",
+  "rating": 4
+ },
+ {
+  "seq": 38,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Bench Sheko",
+  "rating": 4
+ },
+ {
+  "seq": 39,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Nicaragua",
+  "name": "Matagalpa",
+  "rating": 3,
+  "notes": "Had this twice"
+ },
+ {
+  "seq": 40,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "Nueva Era",
+  "rating": 2
+ },
+ {
+  "seq": 41,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Tanzania",
+  "name": "Korongo",
+  "rating": 3
+ },
+ {
+  "seq": 42,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Costa Rica",
+  "name": "Hermosa",
+  "process": "Honey",
+  "rating": 3
+ },
+ {
+  "seq": 43,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Uganda",
+  "name": "Clarke Farm",
+  "rating": 2,
+  "notes": "Had this twice"
+ },
+ {
+  "seq": 44,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "Santa Rosa",
+  "rating": 2
+ },
+ {
+  "seq": 45,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "China",
+  "name": "Dongka",
+  "rating": 3
+ },
+ {
+  "seq": 46,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Ky Kebero",
+  "rating": 2
+ },
+ {
+  "seq": 47,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Mexico",
+  "name": "Cafe El Zapoteco",
+  "rating": 3
+ },
+ {
+  "seq": 48,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Kenya",
+  "name": "Thunguri",
+  "rating": 3
+ },
+ {
+  "seq": 49,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Peru",
+  "name": "Amigos del Oso",
+  "rating": 2
+ },
+ {
+  "seq": 50,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Papua New Guinea",
+  "name": "Lamari",
+  "rating": 2
+ },
+ {
+  "seq": 51,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Gita Nwan",
+  "rating": 4
+ },
+ {
+  "seq": 52,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Tanzania",
+  "name": "Mbili Twiga",
+  "rating": 3
+ },
+ {
+  "seq": 53,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Indonesia",
+  "name": "Wahana Estate",
+  "rating": 3
+ },
+ {
+  "seq": 54,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Kenya",
+  "name": "Asali AB",
+  "rating": 4
+ },
+ {
+  "seq": 55,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Mexico",
+  "name": "Terruno Nayarita",
+  "rating": 4
+ },
+ {
+  "seq": 56,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "Racafe Crecer",
+  "rating": 3
+ },
+ {
+  "seq": 57,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Bench Sheko",
+  "rating": 3
+ },
+ {
+  "seq": 58,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "El Salvador",
+  "name": "San Carlos",
+  "rating": 2
+ },
+ {
+  "seq": 59,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "Acatenango",
+  "rating": 3
+ },
+ {
+  "seq": 60,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Costa Rica",
+  "name": "Coope Dota",
+  "rating": 3
+ },
+ {
+  "seq": 61,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Indonesia",
+  "name": "Permata Gayo",
+  "rating": 3
+ },
+ {
+  "seq": 62,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Costa Rica",
+  "name": "Hermosa",
+  "process": "Honey",
+  "rating": 3
+ },
+ {
+  "seq": 63,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Peru",
+  "name": "Cenfrocafe Coop",
+  "process": "Washed",
+  "rating": 3
+ },
+ {
+  "seq": 64,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Daniso Horsa",
+  "process": "Natural",
+  "rating": 4
+ },
+ {
+  "seq": 65,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "Viani",
+  "rating": 3
+ },
+ {
+  "seq": 66,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Sidama",
+  "rating": 3
+ },
+ {
+  "seq": 67,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Gito",
+  "rating": 3
+ },
+ {
+  "seq": 68,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Brazil",
+  "name": "Sertaozinho Lot 548",
+  "rating": 2
+ },
+ {
+  "seq": 69,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Tanzania",
+  "name": "Tarime",
+  "process": "Natural",
+  "rating": 5
+ },
+ {
+  "seq": 70,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Brazil",
+  "name": "Sertaozinho Lot 574",
+  "rating": 3
+ },
+ {
+  "seq": 71,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Peru",
+  "name": "Amigos del Oso",
+  "rating": 3
+ },
+ {
+  "seq": 72,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Kebena",
+  "rating": 3
+ },
+ {
+  "seq": 73,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Rwanda",
+  "name": "Nyamsheke Hills",
+  "rating": 3
+ },
+ {
+  "seq": 74,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Ethiopia",
+  "name": "Ky Kebero",
+  "rating": 3
+ },
+ {
+  "seq": 75,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Colombia",
+  "name": "Cencoic Tacueyo",
+  "rating": 4
+ },
+ {
+  "seq": 76,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Kenya",
+  "name": "Sasini",
+  "rating": 3
+ },
+ {
+  "seq": 77,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "DR Congo",
+  "name": "Majirane",
+  "rating": 3
+ },
+ {
+  "seq": 78,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "India",
+  "name": "Cauvery Estate",
+  "rating": 3
+ },
+ {
+  "seq": 79,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Guatemala",
+  "name": "Santa Elisa",
+  "rating": 4
+ },
+ {
+  "seq": 80,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Uganda",
+  "name": "Bujuku",
+  "rating": 3,
+  "notes": "Very dark roast"
+ },
+ {
+  "seq": 81,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Honduras",
+  "name": "Aprocomsa",
+  "process": "Honey",
+  "rating": 5
+ },
+ {
+  "seq": 82,
+  "source": "notes",
+  "roaster": "Rave Coffee",
+  "country": "Papua New Guinea",
+  "name": "Kongo",
+  "rating": 3
+ }
+]

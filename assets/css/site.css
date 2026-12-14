@@ -1,5 +1,5 @@
 /* lukebriscoe.com: one stylesheet for the whole site.
-   Sections: tokens, base, nav, buttons, footer, home, cards, blog index, post, about, snake, 404, motion. */
+   Sections: tokens, base, nav, buttons, footer, home, cards, blog index, post, about, snake, coffee, 404, motion. */
 
 /* ---------- Tokens (Lichen palette) ---------- */
 :root{
@@ -287,6 +287,92 @@ mark{background:color-mix(in srgb,var(--signal) 25%,transparent);color:inherit;b
 .pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (pointer:coarse){ .pad{display:grid} .how{display:none} }
+
+/* ---------- Coffee ---------- */
+.cf [hidden],.cf-dialog [hidden]{display:none!important}
+.cf-owner{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.cf-owner svg{width:18px;height:18px}
+.cf-stats{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin:0 0 40px}
+.cf-stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;min-width:140px}
+.cf-stat b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.cf-stat span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.cf-dist{display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px 10px;margin-left:auto}
+.cf-dist .bar{display:grid;grid-template-rows:64px auto auto;justify-items:center;gap:2px;width:34px}
+.cf-dist i{align-self:end;width:100%;height:var(--h);min-height:2px;border-radius:6px 6px 2px 2px;background:var(--signal);opacity:.85}
+.cf-dist em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink)}
+.cf-dist span{font-size:11px;color:var(--muted);white-space:nowrap}
+.cf-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding:20px 0}
+.cf-group h2{margin:0;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:15px;color:var(--muted);position:sticky;top:84px;align-self:start;padding-top:14px}
+.cf-group h2 small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.cf-group ol{list-style:none;margin:0;padding:0}
+.cf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:start;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.cf-row:last-child{border-bottom:0}
+.cf-row.has-photo{grid-template-columns:84px minmax(0,1fr) auto}
+.cf-thumb{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.cf-origin{font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--signal);margin-bottom:2px}
+.cf-main h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+.cf-meta{font-size:14px;color:var(--muted);margin-top:2px}
+.cf-notes{font-size:15px;margin-top:6px}
+.cf-notes span{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.cf-mine{font-size:15px;color:var(--muted);margin-top:4px}
+.cf-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:2px}
+.cups{display:inline-flex;gap:2px;white-space:nowrap}
+.cup{font-size:18px;line-height:1;filter:grayscale(1);opacity:.22;transition:opacity .15s,filter .15s,transform .15s}
+.cup.on{filter:none;opacity:1}
+button.cup{all:unset;cursor:pointer;font-size:18px;line-height:1;padding:3px 1px;filter:grayscale(1);opacity:.22;transition:opacity .15s,filter .15s,transform .15s}
+button.cup.on{filter:none;opacity:1}
+button.cup:hover{transform:translateY(-2px);opacity:.7}
+button.cup:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:4px}
+:root[data-theme="dark"] .cup:not(.on){opacity:.4}
+.cups:has(button.cup:hover) button.cup.on{opacity:.75}
+.cf-edit{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.cf-edit:hover{color:var(--ink);text-decoration:underline}
+.cf-auth{margin:48px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.cf-auth button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cf-auth button:hover{color:var(--ink)}
+/* Add / edit dialog */
+.cf-dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:24px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.cf-dialog::backdrop{background:rgba(20,22,19,.55);backdrop-filter:blur(3px)}
+.cf-dialog form{padding:22px 24px 24px}
+.cf-dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cf-dhead h2{margin:0;font-size:28px;letter-spacing:-.025em;font-weight:800}
+.cf-x{all:unset;cursor:pointer;font-size:28px;line-height:1;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line)}
+.cf-x:hover{border-color:var(--ink)}
+.cf-reading{display:flex;align-items:center;gap:10px;font-weight:600;background:var(--ok-soft);color:var(--ok);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.cf-reading.failed{background:var(--card);color:var(--muted)}
+.cf-reading.failed .cf-spin{display:none}
+.cf-spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.cf-preview{display:block;max-height:180px;max-width:100%;border-radius:14px;margin-bottom:14px;border:1px solid var(--line)}
+.cf-rate{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cf-rate .lbl{font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.cups.big button.cup{font-size:28px;padding:4px 2px}
+.cf-rlabel{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-left:8px;align-self:center}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf-grid label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.cf-grid .wide{grid-column:1/-1}
+.cf-grid input,.cf-grid textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;outline:none;width:100%;min-width:0}
+.cf-grid input:focus,.cf-grid textarea:focus{border-color:var(--ink)}
+.cf-grid textarea{resize:vertical}
+.cf-err{color:#b0413e;font-weight:600;margin:12px 0 0}
+.cf-dfoot{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:20px}
+.cf-dfoot .btn{padding:10px 18px}
+.cf-dfoot .btn:disabled{opacity:.5;cursor:default;transform:none}
+.cf-del{all:unset;cursor:pointer;margin-right:auto;font-weight:600;font-size:14px;color:var(--muted)}
+.cf-del:hover{color:#b0413e}
+@media (max-width:700px){
+  .cf-group{grid-template-columns:1fr;gap:4px}
+  .cf-group h2{position:static;padding:0}
+  .cf-row,.cf-row.has-photo{grid-template-columns:minmax(0,1fr)}
+  .cf-row.has-photo{grid-template-columns:64px minmax(0,1fr)}
+  .cf-thumb{width:64px;height:64px;grid-row:span 2}
+  .cf-side{flex-direction:row;align-items:center;justify-content:space-between}
+  .cf-dist{margin-left:0;width:100%;justify-content:space-between}
+  .cf-stat{flex:1;min-width:calc(50% - 7px);padding:14px 16px}
+  .cf-stat b{font-size:22px}
+  .cf-grid{grid-template-columns:1fr}
+  .cf-dialog form{padding:18px 18px 20px}
+}
 
 /* ---------- 404 ---------- */
 .nf{padding:72px 0 0;max-width:760px}

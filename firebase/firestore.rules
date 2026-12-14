@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Coffee log (lukebriscoe.com/coffee).
+// Anyone can read. Only accounts listed in /admins/{uid} can write, and that
+// collection can only be edited from the Firebase console.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+
+    function optString(d, k, max) {
+      return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= max);
+    }
+
+    function validCoffee(d) {
+      return d.keys().hasOnly(['roaster', 'country', 'name', 'region', 'producer', 'process',
+                               'variety', 'altitude', 'tastingNotes', 'notes', 'rating',
+                               'received', 'photo', 'seq', 'source', 'createdAt', 'updatedAt'])
+        && d.seq is number
+        && (!('rating' in d) || d.rating == null || (d.rating is int && d.rating >= 1 && d.rating <= 5))
+        && optString(d, 'roaster', 120) && optString(d, 'country', 80) && optString(d, 'name', 160)
+        && optString(d, 'region', 160) && optString(d, 'producer', 160) && optString(d, 'process', 80)
+        && optString(d, 'variety', 160) && optString(d, 'altitude', 60) && optString(d, 'tastingNotes', 300)
+        && optString(d, 'notes', 500) && optString(d, 'received', 7) && optString(d, 'source', 10)
+        && optString(d, 'photo', 300000);
+    }
+
+    match /coffees/{id} {
+      allow read: if true;
+      allow create, update: if isOwner() && validCoffee(request.resource.data);
+      allow delete: if isOwner();
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
