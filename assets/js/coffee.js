@@ -176,10 +176,10 @@ function renderStats() {
   const most = [...byCountry].sort((a, b) => b[1].n - a[1].n)[0];
 
   els.stats.innerHTML = `
-    <div class="cf-stat"><b>${coffees.length}</b><span>bags tried</span></div>
+    <div class="cf-stat"><b>${coffees.length}</b><span>coffees tried</span></div>
     ${fav ? `<div class="cf-stat fav"><b>${esc(title(fav))}</b><span>all-time favourite${fav.country && fav.name ? ` · ${esc(fav.country)}` : ""}</span></div>` : ""}
     ${best ? `<div class="cf-stat"><b>${esc(best[0])}</b><span>best origin · ${(best[1].sum / best[1].n).toFixed(1)}☕</span></div>` : ""}
-    ${most ? `<div class="cf-stat"><b>${esc(most[0])}</b><span>most bags · ${most[1].n}</span></div>` : ""}
+    ${most ? `<div class="cf-stat"><b>${esc(most[0])}</b><span>most tried · ${most[1].n}</span></div>` : ""}
     <div class="cf-dist" role="img" aria-label="Ratings: ${dist.map((n, i) => `${n} at ${i + 1} cup${i ? "s" : ""}`).join(", ")}">
       ${dist.map((n, i) => `<div class="bar"><i style="--h:${(n / max) * 100}%"></i><em>${n}</em><span>${i + 1}☕</span></div>`).join("")}
     </div>`;
