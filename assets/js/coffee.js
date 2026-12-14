@@ -213,7 +213,38 @@ onAuthStateChanged(auth, async (user) => {
   els.who.textContent = user ? ` · ${user.displayName || user.email}${isOwner ? "" : ` (read only, uid ${user.uid})`}` : "";
   els.owner.hidden = !isOwner;
   render();
+  if (isOwner) backfillRoasts().catch((e) => console.error("Roast backfill failed", e));
 });
+
+// ONE-OFF (remove once run): the roast on the 13 labels photographed before roast was recorded,
+// read off the stored photos. Only fills a coffee that has no roast yet, so running it twice is harmless.
+const ROAST_BACKFILL = {
+  "7psitIDqoiTNJA1kdRd2": ["Dark", 5],   // India Cauvery Estate
+  "CVVmnsh2ROWruDsQa4Ej": ["Medium", 5], // Colombia Cencoic Tacueyo: the label really does fill all 5
+  "KYt4M0ZWe8XcD7FLKLPU": ["Dark", 5],   // Amigos del Oso
+  "YrrzxpSFHGyiEYLyWXOU": ["Medium", 3], // Sasini
+  "ZZmloafBdcKMehMnosuy": ["Medium", 3], // El Molino Honey
+  "iTqdqMiPmaYbaCBQ4vRk": ["Dark", 5],   // Matagalpa
+  "nCJ5PXQYBx7zdjsSN7HH": ["Medium", 3], // Nyamsheke Hills
+  "phkLJzTGMyRHKCE0GuMt": ["Dark", 5],   // Majirane
+  "vIlnie2ThvP5kxN8HnUC": ["Medium", 3], // Ky Kebero
+  "xfc7cU33MfNYciGjWZJc": ["Dark", 5],   // Bujuku
+  "xg43z5X1xpk1tQ7mXibR": ["Dark", 5],   // Kongo
+  "ykgpnaKNLeUUFwvcxDEI": ["Medium", 3], // Aprocomsa
+  "ys7qoorj4G43XbKzIEts": ["Dark", 5],   // Kebena
+};
+async function backfillRoasts() {
+  const batch = writeBatch(db);
+  let n = 0;
+  for (const [id, [roast, roastLevel]] of Object.entries(ROAST_BACKFILL)) {
+    const snap = await getDoc(doc(db, "coffees", id));
+    if (!snap.exists() || snap.data().roast || snap.data().roastLevel) continue;
+    batch.update(snap.ref, { roast, roastLevel, updatedAt: serverTimestamp() });
+    n++;
+  }
+  if (n) await batch.commit();
+  console.info(`Roast backfill: ${n} coffee${n === 1 ? "" : "s"} updated`);
+}
 
 els.signin.addEventListener("click", async () => {
   if (auth.currentUser) return signOut(auth);
