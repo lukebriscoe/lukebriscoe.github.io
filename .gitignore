@@ -6,3 +6,6 @@ _site/
 vendor/
 .DS_Store
 *-debug.log
+
+# High-res originals: keep out of the repo (the site uses headshot.jpg)
+2026-06-24 Monzo Headshots High Res-00650.jpg
