@@ -31,7 +31,7 @@ Part of the motivation behind me writing this post is to have something to hold 
 ## 📏 My rules for prioritising
 
 ### 1️⃣ Stick to the process
-I've written previously about [how I manage my time](https://lukebriscoe.com/2019/09/16/managing-time.html) - rule number one is to stick to my process for this. I know this way of working works for me and I've had success with it in the past - so stick to it!
+I've written previously about [how I manage my time](/managing-time/) - rule number one is to stick to my process for this. I know this way of working works for me and I've had success with it in the past - so stick to it!
 
 ### 2️⃣ Bounce my priorities around with my manager
 This has been very useful for me as they've been able to nudge me in the right direction where I've needed it. It's also been good as they've been able to give me cover for some of the things I've had to drop or put on hold for a while. It's been great for me to do this as I've had to be clear on what my priorities are ahead of our 1:1s — acting as a good forcing function for getting laser focused. Would definitely recommend you do this with your manager! 💯

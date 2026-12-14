@@ -51,10 +51,6 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
-include:
-  - _redirects
-  - .htaccess
-
 exclude:
   - CNAME
   - Gemfile
@@ -63,6 +59,5 @@ exclude:
   - README.md
   - node_modules
   - vendor
-  - klise.gemspec
   - tests
   - firebase

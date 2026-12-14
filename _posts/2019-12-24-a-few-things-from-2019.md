@@ -22,7 +22,7 @@ I don’t think I’d take another role where I couldn’t (mostly) set my own s
 
 ## **🎤 Public speaking**
 
-It’s not so bad(!). I did my first public speaking gigs this year and on the whole, I really enjoyed them. I learnt that being well prepared is really important, and I’m looking forward to taking up more opportunities to speak some more next year. If you’ve not read it yet, [check out my post on the learning from incidents talk I did this year](https://lukebriscoe.com/blog/learning-from-incidents/)😄
+It’s not so bad(!). I did my first public speaking gigs this year and on the whole, I really enjoyed them. I learnt that being well prepared is really important, and I’m looking forward to taking up more opportunities to speak some more next year. If you’ve not read it yet, [check out my post on the learning from incidents talk I did this year](https://lukebriscoe.com/learning-from-incidents/)😄
 
 ## **🧠Mental health and wellbeing**
 
