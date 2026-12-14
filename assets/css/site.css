@@ -327,6 +327,9 @@ button.cup:focus-visible{outline:2px solid var(--signal);outline-offset:2px;bord
 .cups:has(button.cup:hover) button.cup.on{opacity:.75}
 .cf-edit{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 .cf-edit:hover{color:var(--ink);text-decoration:underline}
+.cf-stat.fav b::after{content:" ★";color:var(--signal)}
+.cf-fav{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important;cursor:pointer}
+.cf-fav input{width:18px!important;height:18px;accent-color:var(--signal);margin:0}
 .cf-auth{margin:48px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 .cf-auth button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .cf-auth button:hover{color:var(--ink)}

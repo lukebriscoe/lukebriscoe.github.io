@@ -27,7 +27,7 @@ const config = LOCAL ? { apiKey: "demo-key", projectId: "demo-coffee", authDomai
 const { initializeApp } = await import(`${SDK}/firebase-app.js`);
 const { getAuth, connectAuthEmulator, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(`${SDK}/firebase-auth.js`);
 const { getFirestore, connectFirestoreEmulator, collection, query, orderBy, onSnapshot, doc, getDoc,
-        addDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
+        updateDoc, deleteDoc, writeBatch, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
 
 const app = initializeApp(config);
 
@@ -44,7 +44,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const els = {
   list: $("[data-list]", root), stats: $("[data-stats]", root), count: $("[data-count]", root),
   q: $("[data-q]", root), filters: $("[data-filters]", root), owner: $("[data-owner]", root),
-  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root), mergeBtn: $("[data-merge]", root),
+  add: $("[data-add]", root), addManual: $("[data-add-manual]", root), importBtn: $("[data-import]", root),
   file: $("[data-file]", root), auth: $("[data-auth]", root), signin: $("[data-signin]", root), who: $("[data-who]", root),
   dialog: $("[data-dialog]"), form: $("[data-form]"), dtitle: $("[data-dtitle]"), reading: $("[data-reading]"),
   readingText: $("[data-reading-text]"), preview: $("[data-preview]"), formCups: $("[data-form-cups]"),
@@ -141,9 +141,9 @@ function render() {
 function renderStats() {
   const rated = coffees.filter((c) => c.rating);
   if (!coffees.length) { els.stats.innerHTML = ""; return; }
-  const avg = rated.length ? rated.reduce((s, c) => s + c.rating, 0) / rated.length : 0;
   const dist = [1, 2, 3, 4, 5].map((n) => rated.filter((c) => c.rating === n).length);
   const max = Math.max(...dist, 1);
+  const fav = coffees.find((c) => c.favourite);
 
   const byCountry = new Map();
   for (const c of rated) {
@@ -158,7 +158,7 @@ function renderStats() {
 
   els.stats.innerHTML = `
     <div class="cf-stat"><b>${coffees.length}</b><span>bags tried</span></div>
-    <div class="cf-stat"><b>${avg.toFixed(1)}</b><span>average cups</span></div>
+    ${fav ? `<div class="cf-stat fav"><b>${esc(title(fav))}</b><span>all-time favourite${fav.country && fav.name ? ` · ${esc(fav.country)}` : ""}</span></div>` : ""}
     ${best ? `<div class="cf-stat"><b>${esc(best[0])}</b><span>best origin · ${(best[1].sum / best[1].n).toFixed(1)}☕</span></div>` : ""}
     ${most ? `<div class="cf-stat"><b>${esc(most[0])}</b><span>most bags · ${most[1].n}</span></div>` : ""}
     <div class="cf-dist" role="img" aria-label="Ratings: ${dist.map((n, i) => `${n} at ${i + 1} cup${i ? "s" : ""}`).join(", ")}">
@@ -176,7 +176,6 @@ function setFilter(f, rerender = true) {
 onSnapshot(query(collection(db, "coffees"), orderBy("seq", "desc")), (snap) => {
   coffees = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
   els.importBtn.hidden = !(isOwner && coffees.length === 0);
-  refreshMerge();
   renderStats();
   render();
 }, (err) => {
@@ -196,7 +195,6 @@ onAuthStateChanged(auth, async (user) => {
   els.who.textContent = user ? ` · ${user.displayName || user.email}${isOwner ? "" : ` (read only, uid ${user.uid})`}` : "";
   els.owner.hidden = !isOwner;
   els.importBtn.hidden = !(isOwner && coffees.length === 0);
-  refreshMerge();
   render();
 });
 
@@ -234,51 +232,6 @@ els.importBtn.addEventListener("click", async () => {
   els.importBtn.disabled = false;
 });
 
-// ---------- Combine label photos with entries from the old note (one-off) ----------
-// assets/data/coffee-merges.json lists label uploads and the old entry each one belongs to.
-// The button only shows for the owner while some of those uploads still exist.
-let mergePlan = null;
-const LABEL_FIELDS = ["photo", "tastingNotes", "process", "region", "producer", "variety", "altitude"];
-async function refreshMerge() {
-  if (!isOwner) { els.mergeBtn.hidden = true; return; }
-  if (!mergePlan) {
-    try { mergePlan = await (await fetch("/assets/data/coffee-merges.json", { cache: "no-store" })).json(); }
-    catch { mergePlan = { merges: [], updates: [] }; }
-  }
-  const ids = new Set(coffees.map((c) => c.id));
-  const todo = mergePlan.merges.filter((m) => ids.has(m.from) && ids.has(m.into));
-  els.mergeBtn.hidden = !todo.length;
-  els.mergeBtn.textContent = `Combine ${todo.length} label${todo.length === 1 ? "" : "s"} with old entries`;
-}
-els.mergeBtn.addEventListener("click", async () => {
-  const byId = new Map(coffees.map((c) => [c.id, c]));
-  const todo = mergePlan.merges.filter((m) => byId.has(m.from) && byId.has(m.into));
-  if (!todo.length || !confirm(`Combine ${todo.length} label photos with their old entries?\n\n${todo.map((m) => m.label).join("\n")}`)) return;
-  els.mergeBtn.disabled = true;
-  try {
-    const batch = writeBatch(db);
-    for (const m of todo) {
-      const from = byId.get(m.from), into = byId.get(m.into);
-      const set = { updatedAt: serverTimestamp() };
-      for (const f of LABEL_FIELDS) {
-        if (!from[f] || into[f]) continue;
-        if (f === "region" && from.region.toLowerCase() === (into.name || "").toLowerCase()) continue;
-        set[f] = from[f];
-      }
-      if (m.moveToTop) { set.received = from.received || thisMonth(); set.seq = Date.now(); }
-      batch.update(doc(db, "coffees", into.id), set);
-      batch.delete(doc(db, "coffees", from.id));
-    }
-    for (const u of mergePlan.updates || []) if (byId.has(u.id)) batch.update(doc(db, "coffees", u.id), { ...u.set, updatedAt: serverTimestamp() });
-    await batch.commit();
-  } catch (e) {
-    console.error(e);
-    alert(`Couldn't combine them: ${e.message}`);
-  } finally {
-    els.mergeBtn.disabled = false;
-  }
-});
-
 // ---------- Add / edit dialog ----------
 let formRating = null;
 function drawFormCups() {
@@ -299,6 +252,7 @@ function openDialog(c = null, { photo = null } = {}) {
   els.form.reset();
   for (const f of FIELDS) els.form.elements[f].value = c?.[f] || "";
   if (!c) { els.form.elements.received.value = thisMonth(); els.form.elements.roaster.value = DEFAULT_ROASTER; }
+  els.form.elements.favourite.checked = !!c?.favourite;
   formRating = c?.rating || null;
   drawFormCups();
   els.dtitle.textContent = c ? "Edit coffee" : "New coffee";
@@ -350,15 +304,20 @@ els.form.addEventListener("submit", async (e) => {
     return;
   }
   data.rating = formRating;
+  data.favourite = els.form.elements.favourite.checked;
   data.photo = editing.photo || null;
   data.updatedAt = serverTimestamp();
   els.save.disabled = true;
   try {
-    if (editing.id) {
-      await updateDoc(doc(db, "coffees", editing.id), data);
-    } else {
-      await addDoc(collection(db, "coffees"), { ...data, seq: Date.now(), source: "label", createdAt: serverTimestamp() });
+    // Only one all-time favourite: picking a new one clears the old one in the same write.
+    const batch = writeBatch(db);
+    const ref = editing.id ? doc(db, "coffees", editing.id) : doc(collection(db, "coffees"));
+    if (editing.id) batch.update(ref, data);
+    else batch.set(ref, { ...data, seq: Date.now(), source: "label", createdAt: serverTimestamp() });
+    if (data.favourite) {
+      for (const c of coffees) if (c.favourite && c.id !== ref.id) batch.update(doc(db, "coffees", c.id), { favourite: false, updatedAt: serverTimestamp() });
     }
+    await batch.commit();
     els.dialog.close();
   } catch (err) {
     console.error(err);

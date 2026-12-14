@@ -18,8 +18,9 @@ service cloud.firestore {
     function validCoffee(d) {
       return d.keys().hasOnly(['roaster', 'country', 'name', 'region', 'producer', 'process',
                                'variety', 'altitude', 'tastingNotes', 'notes', 'rating',
-                               'received', 'photo', 'seq', 'source', 'createdAt', 'updatedAt'])
+                               'received', 'photo', 'seq', 'source', 'favourite', 'createdAt', 'updatedAt'])
         && d.seq is number
+        && (!('favourite' in d) || d.favourite is bool)
         && (!('rating' in d) || d.rating == null || (d.rating is int && d.rating >= 1 && d.rating <= 5))
         && optString(d, 'roaster', 120) && optString(d, 'country', 80) && optString(d, 'name', 160)
         && optString(d, 'region', 160) && optString(d, 'producer', 160) && optString(d, 'process', 80)

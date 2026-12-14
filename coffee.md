@@ -19,7 +19,6 @@ description: Two new bags of coffee beans arrive every month. This is what they 
     </button>
     <button class="btn ghost" type="button" data-add-manual>Add without a photo</button>
     <button class="btn ghost" type="button" data-import hidden>Import history</button>
-    <button class="btn ghost" type="button" data-merge hidden></button>
     <input type="file" accept="image/*" capture="environment" data-file hidden>
   </div>
 
@@ -72,6 +71,7 @@ description: Two new bags of coffee beans arrive every month. This is what they 
       <label>Altitude<input name="altitude" maxlength="60"></label>
       <label class="wide">Tasting notes<input name="tastingNotes" maxlength="300" placeholder="e.g. Plum, milk chocolate, black tea"></label>
       <label class="wide">My notes<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+      <label class="wide cf-fav"><input type="checkbox" name="favourite"> All-time favourite</label>
     </div>
     <p class="cf-err" data-err hidden></p>
     <div class="cf-dfoot">
