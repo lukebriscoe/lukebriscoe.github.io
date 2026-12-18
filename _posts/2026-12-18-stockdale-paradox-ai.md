@@ -8,9 +8,7 @@ It’s been a strange ~18 months to be working in tech. In that time I’ve seen
 
 That uncertainty has been difficult to process and lead others through. Every day I seem to read a new headline about how either AI will lead to unimaginable productivity for engineers (“AI will do everything by next quarter!”), or how our profession is completely finished (“we’re doomed in tech and humanity!”). Both those camps seem to write with complete certainty about how things are going to play out, and reading both perspectives makes it hard to think clearly.
 
-I’ve been lucky enough to take a chunk of time out from work at the end of this year, and although it’s been great so far, I’ve found it really difficult to switch off. I'm pretty sure that's because of the uncertainty I've been navigating, and in my recent attempts to try and understand how I can best tackle it, I’ve found a fairly unlikely story. 
-
-That brings us to a prisoner-of-war camp in Hanoi, and a man who survived it.
+I’ve taken some time out at the end of this year, and although it’s been great so far, I’ve found it really difficult to switch off. Mostly that's down to the uncertainty going into next year, and how best to lead my teams through it. In trying to make sense of it, I found help in an unlikely place — a prisoner-of-war camp in Hanoi, and a man who survived it.
 
 ## Seven and a half years of complete uncertainty
 
@@ -45,7 +43,11 @@ Understanding these problems and probably the million others is where the real w
 
 ## Keeping the faith
 
-I have faith that AI will be (and already has been) transformative for us all, whether we work in tech or not. I also believe that each of those facts/problems I’ve mentioned above are completely solvable with enough energy and focus. Every big shift in our industry has raised the level we work at, and I see this as just another (big) jump we’re going through. Think back to compilers, open source, the cloud — all those things we take for granted today that at the time for the industry were scary, uncertain leaps. All AI is doing is giving us more leverage over the problems we actually care about. In my opinion the engineers and leaders who thrive will be the ones who understand systems, users and trade-offs deeply, and use these new tools to reach further and achieve more than they ever could alone. 
+I have faith that AI will be (and already has been) transformative for us all, whether we work in tech or not. I also believe that each of those facts/problems I’ve mentioned above are completely solvable with enough energy and focus. 
+
+Every big shift in our industry has raised the level we work at, and I see this as just another (big) jump we’re going through. Think back to compilers, open source, the cloud — all those things we take for granted today that at the time for the industry were scary, uncertain leaps. All AI is doing is giving us more leverage over the problems we actually care about. 
+
+In my opinion the engineers and leaders who thrive will be the ones who understand systems, users and trade-offs deeply, and use these new tools to reach further and achieve more than they ever could alone. 
 
 ## Not out by Christmas…
 
