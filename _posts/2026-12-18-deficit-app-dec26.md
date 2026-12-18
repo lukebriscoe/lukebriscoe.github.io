@@ -1,7 +1,7 @@
 ---
 title: "🏃 The Deficit app, eight months on"
 subtitle: "From calorie spreadsheet to training partner"
-date: 2026-12-19 09:00:00 +0000
+date: 2026-12-18 12:00:00 +0000
 tags: [AI]
 ---
 Back in April I wrote about <a href="/deficit-app/">building Deficit</a>, a little web app to replace the calorie spreadsheet I'd been wrestling with on my phone every day. I finished that post by saying I was desperately trying not to over-engineer it.
