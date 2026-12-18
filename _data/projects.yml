@@ -1,5 +1,6 @@
 # "Things I've built" on the homepage, in order.
 # secondary_url / secondary_text add a second, smaller link (optional).
+# also: a list of further small links, each with url and text (optional).
 # art: phone (app screenshot), image (any picture), pitch (drawn football pitch), snake (mini snake grid) or coffee (mini coffee list)
 - name: Deficit
   status: Live
@@ -7,10 +8,13 @@
   url: https://www.mydeficit.app/
   link_text: Try Deficit ↗
   secondary_url: /deficit-app/
-  secondary_text: Read the story →
+  secondary_text: How it started →
+  also:
+    - url: /deficit-app-dec26/
+      text: Eight months on →
   art: phone
-  image: /assets/img/deficit/today.png
-  image_alt: Deficit app, Today screen
+  image: /assets/img/deficit/2026-12/today.png
+  image_alt: Deficit app, Today screen with the week's gym sessions done
 
 - name: Clean Sheet
   status: Live

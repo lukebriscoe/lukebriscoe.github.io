@@ -52,7 +52,7 @@ layout: default
         <div class="body">
           <h3><a class="main-link" href="{{ pr.url }}">{{ pr.name }}</a>{% if pr.status %} <span class="status">{{ pr.status }}</span>{% endif %}</h3>
           <p>{{ pr.description }}</p>
-          <div class="links"><span class="go" aria-hidden="true">{{ pr.link_text }}</span>{% if pr.secondary_url %}<a class="also" href="{{ pr.secondary_url }}">{{ pr.secondary_text }}</a>{% endif %}</div>
+          <div class="links"><span class="go" aria-hidden="true">{{ pr.link_text }}</span>{% if pr.secondary_url %}<a class="also" href="{{ pr.secondary_url }}">{{ pr.secondary_text }}</a>{% endif %}{% for l in pr.also %}<a class="also" href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</div>
         </div>
       </div>
       {%- endfor %}
