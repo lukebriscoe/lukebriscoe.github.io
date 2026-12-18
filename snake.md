@@ -11,7 +11,7 @@ scripts:
   <div class="ph">
     <div class="kicker">Side project</div>
     <h1>Snake<span class="hl">.</span></h1>
-    <p class="lede">The classic, rebuilt in the browser with Claude Opus 5.5. Eat the amber dots, grab the gold diamonds before they vanish, and don't bite yourself.</p>
+    <p class="lede">The classic, rebuilt in the browser. Eat the amber dots, grab the gold diamonds before they vanish, beat your top score.</p>
     <ul class="how">
       <li><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to steer</li>
       <li><kbd>Space</kbd> to pause · <kbd>R</kbd> to restart</li>
