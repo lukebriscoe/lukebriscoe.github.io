@@ -3,7 +3,7 @@ title: Snake
 permalink: /snake/
 layout: default
 section: snake
-description: The classic Snake game, rebuilt in the browser with Claude Opus 5.5.
+description: The classic Snake game, rebuilt in the browser.
 scripts:
   - /assets/js/snake.js
 ---
