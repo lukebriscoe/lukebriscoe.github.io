@@ -39,7 +39,7 @@ I certainly don’t know everything, but some key facts to hold that spring to m
 - Tools and best practice change every few months, and it’s exhausting to keep up
 - People are anxious and we don’t know how to tackle the uncertainty
 
-Understanding these problems and probably the million others is where the real work is for us in 2027!
+Continuing to deeply understand and then solve these problems and probably the million others is where the real work is for us in 2027!
 
 ## Keeping the faith
 
