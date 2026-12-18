@@ -56,6 +56,6 @@ Given we’re a week away, we definitely won’t be through this by Christmas. A
 
 ---
 
-_I used AI to help me plan out and then proofread this post, but all of the words, and even the em-dashes, are mine._
+There’s a nice summary of The Stockdale Paradox and Jim Stockdale’s story from Jim Collins [in this short YouTube video](https://www.youtube.com/watch?v=IDVBN5iXcNk) if you'd like to hear it first hand.
 
-[There’s a nice summary of The Stockdale Paradox and Jim Stockdale’s story from Jim Collins in this short YouTube video](https://www.youtube.com/watch?v=IDVBN5iXcNk) if you want to hear it first hand.
+_I used AI to help me plan out and then proofread this post, but all of the words, and even the em-dashes, are mine._
