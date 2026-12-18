@@ -4,7 +4,7 @@
 # art: phone (app screenshot), image (any picture), pitch (drawn football pitch), snake (mini snake grid) or coffee (mini coffee list)
 - name: Deficit
   status: Live
-  description: A calorie and training tracker I built for myself, because nothing else tracked things the way I wanted.
+  description: A calorie and training tracker I built for myself.
   url: https://www.mydeficit.app/
   link_text: Try Deficit ↗
   secondary_url: /deficit-app/
