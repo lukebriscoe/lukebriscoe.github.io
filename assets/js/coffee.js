@@ -293,7 +293,14 @@ els.file.addEventListener("change", async () => {
   const file = els.file.files[0];
   els.file.value = "";
   if (!file) return;
-  const [forAI, thumb] = await Promise.all([shrink(file, 1600, 0.85), thumbnail(file)]);
+  let forAI, thumb;
+  try {
+    [forAI, thumb] = await Promise.all([shrink(file, 1600, 0.85), thumbnail(file)]);
+  } catch (e) {
+    console.error(e);
+    alert("Couldn't open that photo. Try another one, or add the coffee without a photo.");
+    return;
+  }
   openDialog(null, { photo: thumb });
   els.reading.hidden = false;
   els.readingText.textContent = "Reading the label…";

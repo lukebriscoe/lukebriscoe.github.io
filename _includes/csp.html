@@ -6,10 +6,11 @@
   - www.gstatic.com: Firebase SDK and reCAPTCHA; apis.google.com: Google sign-in; www.google.com: reCAPTCHA (App Check)
   - *.googleapis.com: Firestore, Auth, App Check and Gemini; coffee-log-lb.firebaseapp.com: the sign-in frame
   - fonts.googleapis.com / fonts.gstatic.com: web fonts; raw.githubusercontent.com: images in older posts
+  Images allow blob: because the coffee page loads a new label photo that way to shrink it.
   Styles allow 'unsafe-inline' for style="" attributes (inline SVG art, coffee rating bars).
   If something new is added to the site and stops loading, its host needs adding here.
 {%- endcomment -%}
 {%- if jekyll.environment == "production" -%}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://www.google.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com/recaptcha/; frame-src https://coffee-log-lb.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://www.google.com/recaptcha/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com/recaptcha/; frame-src https://coffee-log-lb.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {%- endif -%}
