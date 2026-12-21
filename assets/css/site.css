@@ -354,6 +354,10 @@ button.cup:focus-visible{outline:2px solid var(--signal);outline-offset:2px;bord
 .cf-reading.failed .cf-spin{display:none}
 .cf-spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
+.cf-before{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.cf-before b{font-size:15px}
+.cf-before ul{list-style:none;margin:4px 0 0;padding:0;color:var(--muted)}
+.cf-before li{margin:4px 0 0}
 .cf-preview{display:block;max-height:180px;max-width:100%;border-radius:14px;margin-bottom:14px;border:1px solid var(--line)}
 .cf-rate{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .cf-rate .lbl{font-family:"IBM Plex Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}

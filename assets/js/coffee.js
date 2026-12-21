@@ -50,7 +50,7 @@ const els = {
   file: $("[data-file]", root), auth: $("[data-auth]", root), signin: $("[data-signin]", root), who: $("[data-who]", root),
   dialog: $("[data-dialog]"), form: $("[data-form]"), dtitle: $("[data-dtitle]"), reading: $("[data-reading]"),
   readingText: $("[data-reading-text]"), preview: $("[data-preview]"), formCups: $("[data-form-cups]"),
-  formBeans: $("[data-form-beans]"),
+  formBeans: $("[data-form-beans]"), before: $("[data-before]"),
   err: $("[data-err]"), del: $("[data-delete]"), save: $("[data-save]"),
 };
 
@@ -196,6 +196,7 @@ onSnapshot(query(collection(db, "coffees"), orderBy("seq", "desc")), (snap) => {
   coffees = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
   renderStats();
   render();
+  if (els.dialog.open && !els.save.disabled) showBefore();
 }, (err) => {
   console.error(err);
   els.list.innerHTML = `<p class="empty">Couldn't load the coffees. Try again in a minute.</p>`;
@@ -266,9 +267,86 @@ els.formCups.addEventListener("click", (e) => {
   drawFormCups();
 });
 
+// ---------- Had this before? ----------
+// Names come from labels and from hand-typed notes, so compare words: ignore accents, case, process words
+// and words like "farm", and allow one wrong letter in longer words.
+const FILLER = new Set(("coffee farm finca estate coop co op cooperative blend lot natural washed honey anaerobic anoxic process "
+  + "the de del la el los las and y of").split(" "));
+const plain = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function nameWords(name) {
+  const all = plain(name).match(/[a-z0-9]+/g) || [];
+  const main = all.filter((w) => !FILLER.has(w));
+  return [...new Set(main.length ? main : all)];
+}
+function sameWord(a, b) {
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1 || /\d/.test(a + b)) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+}
+const within = (a, b) => a.every((w) => b.some((x) => sameWord(w, x)));
+
+// "same", "similar" (one name contains the other, only the lot number differs, or the country differs), or null.
+function compareCoffee(a, b) {
+  const x = nameWords(a.name), y = nameWords(b.name);
+  if (!x.length || !y.length) return null;
+  const sameCountry = !a.country || !b.country || plain(a.country).trim() === plain(b.country).trim();
+  if (within(x, y) && within(y, x)) return sameCountry ? "same" : "similar";
+  if (!sameCountry) return null;
+  const noNumbers = (words) => words.filter((w) => !/^\d+$/.test(w));
+  const p = noNumbers(x), q = noNumbers(y);
+  const [short, long] = p.length <= q.length ? [p, q] : [q, p];
+  return short.some((w) => w.length >= 4) && within(short, long) ? "similar" : null;
+}
+
+// Only a note in the dialog: the coffee can still be saved as a new entry.
+function showBefore() {
+  const now = { name: els.form.elements.name.value, country: els.form.elements.country.value };
+  const earlier = coffees.filter((c) => c.id !== editing.id && (!editing.id || c.seq < editing.seq));
+  const found = earlier.map((c) => ({ c, how: compareCoffee(now, c) })).filter((m) => m.how);
+  const same = found.filter((m) => m.how === "same");
+  const shown = same.length ? same : found;
+  els.before.hidden = !shown.length;
+  if (!editing.id) updateRepeatNote(same);
+  const times = same.length === 1 ? "" : same.length === 2 ? " twice" : ` ${same.length} times`;
+  const heading = same.length ? `You've had this before${times && `, logged${times}`}` : "You may have had this before";
+  els.before.innerHTML = shown.length ? `<b>${heading}</b><ul>${shown.map(({ c }) => {
+    const details = [c.roaster, c.process, c.received ? monthName(c.received) : "before December 2026", c.notes && `“${c.notes}”`];
+    return `<li>${[[c.country, c.name].filter(Boolean).join(" "), c.rating ? `${c.rating}☕` : "not rated", ...details].filter(Boolean).map(esc).join(" · ")}</li>`;
+  }).join("")}</ul>` : "";
+}
+
+// A new coffee that's a repeat gets a line in "My notes" saying when it was had before. It follows the name
+// as that changes, keeps anything typed around it, and stays away once edited or deleted by hand.
+let autoNote = "";
+function repeatNote(same) {
+  if (!same.length) return "";
+  const months = new Map();
+  for (const { c } of same) months.set(c.received || "", (months.get(c.received || "") || 0) + 1);
+  const parts = [...months].sort(([a], [b]) => b.localeCompare(a)).map(([ym, n]) =>
+    `${n === 1 ? "" : n === 2 ? "twice " : `${n} times `}${ym ? `in ${monthName(ym)}` : "before December 2026"}`);
+  return `Also had this coffee ${parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0]}`;
+}
+function updateRepeatNote(same) {
+  const box = els.form.elements.notes;
+  if (autoNote && !box.value.includes(autoNote)) return;
+  const rest = autoNote ? box.value.replace(autoNote, "") : box.value;
+  const lead = autoNote ? autoNote.match(/^[.\s]*/)[0] : !rest.trim() ? "" : /[.!?]\s*$/.test(rest) ? " " : ". ";
+  const text = repeatNote(same);
+  const note = text && lead + text;
+  const next = autoNote ? box.value.replace(autoNote, note) : rest + note;
+  if (next.length > box.maxLength) return;
+  box.value = next;
+  autoNote = note;
+}
+
+for (const f of ["name", "country"]) els.form.elements[f].addEventListener("input", showBefore);
+
 function openDialog(c = null, { photo = null } = {}) {
   editing = { id: c?.id || null, photo: c?.photo || photo, seq: c?.seq };
   els.form.reset();
+  autoNote = "";
   for (const f of FIELDS) els.form.elements[f].value = c?.[f] || "";
   if (!c) { els.form.elements.received.value = thisMonth(); els.form.elements.roaster.value = DEFAULT_ROASTER; }
   els.form.elements.roastLevel.value = c?.roastLevel || "";
@@ -283,6 +361,7 @@ function openDialog(c = null, { photo = null } = {}) {
   const preview = safePhoto(editing.photo);
   els.preview.hidden = !preview;
   if (preview) els.preview.src = preview;
+  showBefore();
   els.dialog.showModal();
 }
 
@@ -310,6 +389,7 @@ els.file.addEventListener("change", async () => {
     for (const f of FIELDS) if (found[f] && !els.form.elements[f].value) els.form.elements[f].value = found[f];
     if (found.roastLevel >= 1 && found.roastLevel <= 5 && !els.form.elements.roastLevel.value) { els.form.elements.roastLevel.value = String(found.roastLevel); drawFormBeans(); }
     if (found.roaster && !/rave/i.test(found.roaster)) els.form.elements.roaster.value = found.roaster;
+    showBefore();
     els.reading.hidden = true;
   } catch (e) {
     console.error(e);

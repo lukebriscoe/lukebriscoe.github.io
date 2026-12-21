@@ -54,6 +54,7 @@ description: I love coffee and keep track of every new batch of beans I buy. Her
     </div>
     <div class="cf-reading" data-reading hidden><span class="cf-spin" aria-hidden="true"></span><span data-reading-text>Reading the label…</span></div>
     <img class="cf-preview" data-preview alt="" hidden>
+    <div class="cf-before" data-before aria-live="polite" hidden></div>
     <div class="cf-rate">
       <span class="lbl">Rating</span>
       <div class="cups big" data-form-cups></div>
